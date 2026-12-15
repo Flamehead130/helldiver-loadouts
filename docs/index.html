@@ -161,10 +161,13 @@ nav button{font-size:9px;letter-spacing:.2px;padding-left:1px;padding-right:1px}
 .ordbtns{display:flex;gap:8px;margin-top:8px}
 .ordbtns .btn{flex:1;margin:0;min-height:44px;height:44px;padding:0 12px;font-size:13px;letter-spacing:.8px;white-space:nowrap}
 .ordbtns .btn.refresh{flex:0 0 48px;width:48px;padding:0;font-size:19px;letter-spacing:0}
-.progrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
-.probtn{background:#161a20;border:1px solid var(--line);color:var(--txt);padding:10px 2px;min-height:48px;font:inherit;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.3px}
-.probtn.on{background:linear-gradient(90deg,var(--gold2),var(--gold));color:#fff;border-color:var(--gold);text-shadow:0 1px 2px #0008}
-.probio{padding:8px 12px;color:var(--mut);font-size:13px;line-height:1.45;border-bottom:1px solid var(--line)}
+/* v3.0 streamlined pro carousel */
+.prorow{display:flex;align-items:center;gap:6px;margin:2px 0 6px;min-height:36px}
+.probio1{flex:1;min-width:0;color:var(--mut);font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.probio1 b{color:var(--gold)}
+.proshare{flex:none;min-height:36px;height:36px;padding:0 10px;background:#161a20;border:1px solid var(--line);color:var(--gold);font:inherit;font-size:12px;font-weight:800;letter-spacing:.5px;white-space:nowrap}
+.proinfo{flex:none;width:36px;min-height:36px;height:36px;padding:0;background:none;border:0;color:var(--mut);font:inherit;font-size:16px}
+.probio{padding:5px 10px;color:var(--mut);font-size:12px;line-height:1.35;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .probio b{color:var(--gold);letter-spacing:.5px}
 .btn.compact{min-height:44px;height:44px;padding:0 12px;font-size:13px;letter-spacing:.8px;white-space:nowrap;margin:8px 0}
 
@@ -261,7 +264,7 @@ function shareApp(){const inner=$('#sheetInner');inner.className='inner compact'
  <div class="sheetfoot"><button class="btn dark" onclick="closeSheet()">✕ Cancel</button></div>`;
  $('#sheet').classList.add('open')}
 window._cars={};
-function car(id,vals,cur,cb,prefix,labels){window._cars[id]={vals,cur,cb,prefix:prefix||'',labels:labels||vals};
+function car(id,vals,cur,cb,prefix,labels,title){window._cars[id]={vals,cur,cb,prefix:prefix||'',labels:labels||vals,title:title||''};
  const i=Math.max(0,vals.findIndex(v=>String(v)===String(cur)));
  const lab=labels?labels[i]:vals[i];
  return `<div class="car" ontouchstart="carTouch(event,'${id}')" ontouchend="carSwipe(event,'${id}')">
@@ -273,7 +276,7 @@ function carStep(id,d){const c=window._cars[id];if(!c)return;
  c.cur=c.vals[(i+d+c.vals.length)%c.vals.length];c.cb(c.cur)}
 function carPick(id){const c=window._cars[id];if(!c)return;
  if(Date.now()-(window._carSwiped||0)<450)return;
- const title='Choose '+(c.prefix==='VS'?'Faction':c.prefix||'option');
+ const title='Choose '+(c.title||(c.prefix==='VS'?'Faction':c.prefix||'option'));
  $('#sheetInner').className='inner';$('#sheetInner').innerHTML=`<div class="sheethead">
  <div class="sheettitle"><div class="band">${esc(title)}</div><button class="sheetx" onclick="closeSheet()" aria-label="Close picker">✕</button></div></div>
  <div id="pickList" role="listbox" aria-label="${esc(title)}">${c.vals.map((v,i)=>{
@@ -483,7 +486,7 @@ function applyPro(n,noRender){
   S.locks[p+':throwable']=pl.throwable;S.locks[p+':armor']=pl.armor;S.locks[p+':booster']=pl.booster;
   pl.strats.forEach((s,i)=>S.locks[p+':strat'+i]=s);
  });
- save();if(!noRender){render();const el=document.getElementById('proPlayers');if(el)el.scrollIntoView({behavior:'smooth'})}
+ save();if(!noRender)render()
 }
 function sharePro(){
  const n=S.teamSize,players=teamPicks(n);
@@ -491,12 +494,18 @@ function sharePro(){
  return `\n${pl.role} — ${b.call}\n${b.bio}\nPrimary: ${pl.primary}\nSecondary: ${pl.secondary}\nThrowable: ${pl.throwable}\nArmor: ${pl.armor}\nBooster: ${pl.booster}\nStratagems: ${pl.strats.join(', ')}`}).join('\n');
  shareText(txt);
 }
+function proInfo(){
+ $('#sheetInner').className='inner compact';
+ $('#sheetInner').innerHTML=`<div class="sheethead"><div class="sheettitle"><div class="band">★ Pro-style loadouts</div><button class="sheetx" onclick="closeSheet()" aria-label="Close">✕</button></div></div>
+ <div style="padding:4px 12px 12px"><p class="note">Top meta picks, pro-style — for fun. Fun archetypes: HD2 has no pro league, so no real pros were consulted. ${PRO_FLAVOR[S.fac]}</p>
+ <p class="note">Arrows cycle and load Solo / 2 / 3 / 4; tap the middle to pick directly. Loaded picks sit in the slots below — tap any slot to edit, unlock to let the team recalibrate.</p></div>
+ <div class="sheetfoot"><button class="btn dark" onclick="closeSheet()">✕ Close</button></div>`;
+ $('#sheet').classList.add('open')}
 function proSection(n){
  const active=S.pro&&S.pro.n===n&&S.pro.fac===S.fac;
- return `<div class="band">★ Pro-style loadouts — for fun</div>
- <p class="note">Top meta picks, pro-style. Fun archetypes — HD2 has no pro league, so no real pros were consulted. ${PRO_FLAVOR[S.fac]}</p>
- <div class="progrid">${[1,2,3,4].map(k=>`<button class="probtn ${S.pro&&S.pro.n===k&&S.pro.fac===S.fac?'on':''}" onclick="applyPro(${k})">★ Pro ${k===1?'Solo':k}</button>`).join('')}</div>
- ${active?`<button class="btn compact" onclick="sharePro()">⇪ Share pro loadout</button><p class="note">Loaded into the slots below — tap any slot to edit, unlock to let the team recalibrate.</p>`:''}`;
+ const calls=Array.from({length:n},(_,p)=>proBio(n,p).call).join(' · ');
+ return `${car('pro',[1,2,3,4],n,v=>applyPro(v),'',['★ Pro Solo','★ Pro 2','★ Pro 3','★ Pro 4'],'Pro Loadout')}
+ <div class="prorow"><div class="probio1"><b>${active?'★ Loaded':'★ For fun'}</b> — ${esc(calls)}</div>${active?`<button class="proshare" onclick="sharePro()">⇪ Share</button>`:''}<button class="proinfo" onclick="proInfo()" aria-label="About pro-style loadouts">ⓘ</button></div>`;
 }
 
 function vTeam(){
@@ -755,11 +764,11 @@ function notifyOn(){return (window.Android&&Android.getNotifyEnabled)?Android.ge
 function toggleNotify(){const on=!notifyOn();if(window.Android&&Android.setNotifyEnabled)Android.setNotifyEnabled(on);render()}
 function testNotify(){if(window.Android&&Android.testNotification)Android.testNotification();else alert('Order alerts need the native app; on iPhone the PWA shows live orders when opened.')}
 function saveUpdateUrl(){const u=$('#updUrl').value.trim();if(window.Android&&Android.setUpdateUrl)Android.setUpdateUrl(u);alert('Saved')}
-function appVersion(){return (window.Android&&Android.getVersion)?Android.getVersion():'2.9'}
+function appVersion(){return (window.Android&&Android.getVersion)?Android.getVersion():'3.0'}
 function updateBar(){return `<div class="updbar"><div class="grow"><b>Helldiver Loadouts v${appVersion()}</b><div id="updStatus">${esc(window._updStatus||'Updates check automatically on launch.')}</div></div><button class="updBtn" onclick="checkUpdates(true)">${window._updAvailable?'⬇ Update now':'⟳ Update'}</button></div>`}
 window.onUpdateStatus=function(msg){window._updStatus=msg;document.querySelectorAll('#updStatus').forEach(el=>el.textContent=msg)};
-window.onUpdateAvailable=function(v){window._updAvailable=v;document.querySelectorAll('.updBtn').forEach(el=>el.textContent='⬇ Update now'+(el.classList.contains('btn')?' to v'+v:''))};
-function checkUpdates(manual){if(manual)window.onUpdateStatus(window._updAvailable?'Downloading update v'+window._updAvailable+'…':'Checking GitHub for updates…');if(window.Android&&Android.checkUpdate)Android.checkUpdate(!!manual);else if(manual)alert('PWA updates automatically when reopened online.')}
+window.onUpdateAvailable=function(v){window._updAvailable=v||null;document.querySelectorAll('.updBtn').forEach(el=>el.textContent=v?'⬇ Update now'+(el.classList.contains('btn')?' to v'+v:''):'⟳ Update')};
+function checkUpdates(manual){if(manual)window.onUpdateStatus('Checking for the latest update…');if(window.Android&&Android.checkUpdate)Android.checkUpdate(!!manual);else if(manual)alert('PWA updates automatically when reopened online.')}
 render();
 fetchOrders(false);
 setTimeout(()=>checkUpdates(false),1200);
