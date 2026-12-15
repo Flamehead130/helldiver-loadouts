@@ -161,6 +161,11 @@ nav button{font-size:9px;letter-spacing:.2px;padding-left:1px;padding-right:1px}
 .ordbtns{display:flex;gap:8px;margin-top:8px}
 .ordbtns .btn{flex:1;margin:0;min-height:44px;height:44px;padding:0 12px;font-size:13px;letter-spacing:.8px;white-space:nowrap}
 .ordbtns .btn.refresh{flex:0 0 48px;width:48px;padding:0;font-size:19px;letter-spacing:0}
+.progrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
+.probtn{background:#161a20;border:1px solid var(--line);color:var(--txt);padding:10px 2px;min-height:48px;font:inherit;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.3px}
+.probtn.on{background:linear-gradient(90deg,var(--gold2),var(--gold));color:#fff;border-color:var(--gold);text-shadow:0 1px 2px #0008}
+.probio{padding:8px 12px;color:var(--mut);font-size:13px;line-height:1.45;border-bottom:1px solid var(--line)}
+.probio b{color:var(--gold);letter-spacing:.5px}
 .btn.compact{min-height:44px;height:44px;padding:0 12px;font-size:13px;letter-spacing:.8px;white-space:nowrap;margin:8px 0}
 
 /* v2.3 game-style arrow carousels + compact rows */
@@ -221,7 +226,7 @@ main{padding-bottom:20px}
 const D=window.DATA, $=s=>document.querySelector(s);
 const safeParse=(v,f)=>{try{const x=JSON.parse(v);return x==null?f:x}catch(e){return f}};
 const FACS={T:'Terminids',A:'Automatons',I:'Illuminate'};
-let S={view:'home',fac:localStorage.fac||'T',slot:'Primary',cat:'All',acat:'All',scat:'All',teamSize:4,locks:safeParse(localStorage.locks,{}),cmpA:'',cmpB:'',q:''};
+let S={view:'home',fac:localStorage.fac||'T',slot:'Primary',cat:'All',acat:'All',scat:'All',teamSize:4,pro:null,locks:safeParse(localStorage.locks,{}),cmpA:'',cmpB:'',q:''};
 let ORD=safeParse(localStorage.ordersCache,null), ordState='loading', ordError='', ordTried=false;
 if(ORD&&(!ORD.assignments||!ORD.assignments.length)){ORD=null;try{delete localStorage.ordersCache}catch(e){}}
 if(ORD)ordState='cached';
@@ -282,7 +287,7 @@ function carChoose(id,i){const c=window._cars[id];if(!c||i<0||i>=c.vals.length)r
 function carTouch(e,id){window._carX=e.changedTouches[0].clientX}
 function carSwipe(e,id){const dx=e.changedTouches[0].clientX-(window._carX||0);
  if(Math.abs(dx)>42){window._carSwiped=Date.now();carStep(id,dx<0?1:-1)}}
-function setFac(k){S.fac=k;save();render()}
+function setFac(k){const pn=S.pro&&S.pro.n;S.fac=k;if(pn)applyPro(pn,true);save();render()}
 function facBar(){return car('fac',Object.keys(FACS),S.fac,setFac,'VS',Object.values(FACS))}
 function itemRow(it,r){const sc=score(it);return `<button class="row" onclick="detail('${esc(it.name).replace(/'/g,"\\'")}')">
 ${it.icon?`<img class="${it.kind==='armor'?'arm':''}" src="${it.icon}">`:''}<div class="rank">${r||''}</div>
@@ -318,6 +323,7 @@ function vHome(){
  <button class="card" onclick="go('weapons')"><b>Best Weapons</b><span>109 ranked by faction</span></button>
  <button class="card" onclick="go('armor')"><b>Best Armor</b><span>115 sets, passives explained</span></button>
  <button class="card" onclick="go('team')"><b>Team Loadouts</b><span>Solo, 2, 3 or 4 players</span></button>
+ <button class="card" onclick="go('team')"><b>★ Pro Loadouts</b><span>Pro-style Solo / 2 / 3 / 4, for fun</span></button>
  <button class="card" onclick="go('strats')"><b>Stratagems</b><span>Codes, cooldowns, ratings</span></button>
  <button class="card" onclick="go('orders')"><b>Orders</b><span>Live Major Order + your Personal Order</span></button>
  <button class="card" onclick="go('compare')"><b>Compare A / B</b><span>Side-by-side stats</span></button>
@@ -443,18 +449,69 @@ function slotBtn(p,type,label,name){
  ${it&&it.icon?`<img class="${cls}" src="${it.icon}">`:''}
  <span class="grow"><small>${label}${locked?' <span class="locktag">[LOCKED]</span>':''}</small><b>${esc(name)}</b></span><span>›</span></button>${locked?`<button class="unlock" onclick="unlockSlot(${p},'${type}')">🔓 Unlock</button>`:''}</div>`;
 }
+
+/* ---- Pro-style loadouts (fun archetypes, not real pros) ---- */
+const PRO_BIOS=[
+ {call:'“The Surgeon”',bio:'2,000 drops, never misses a stim. Deletes heavies first, asks questions never.'},
+ {call:'“The Gardener”',bio:'Prunes whole swarms before breakfast. If it moves in a crowd, it gets weeded.'},
+ {call:'“The Quartermaster”',bio:'Counts every magazine twice. The squad never runs dry on their watch.'},
+ {call:'“The Ghost”',bio:'First to the objective, last seen leaving. Marks targets nobody else spotted.'}];
+const PRO_SOLO={call:'“The Surgeon”',bio:'2,000 solo drops, never misses a stim. One diver, every answer.'};
+const PRO_FLAVOR={T:'Bug season special: crowd control + anti-armor, zero wasted slots.',A:'Bot front special: precision, cover, and heavies deleted on sight.',I:'Squid front special: stagger everything, shield-break fast, stay mobile.'};
+function proBio(n,p){return n===1?PRO_SOLO:PRO_BIOS[p]}
+function proPicks(n){
+ const used=new Set(),players=[];
+ const take=(list,off)=>{const c=pickUnused(list,used,off);const v=c.name||c;used.add(v);return v};
+ const boostPref=['Hellpod Space Optimization','Vitality Enhancement','Stamina Enhancement','UAV Recon Booster','Localization Confusion','Muscle Enhancement'].map(byName).filter(Boolean);
+ for(let p=0;p<n;p++){
+  const prim=take(ranked('weapon','Primary'),[0,2,1,3][p]);
+  const sec=take(ranked('weapon','Secondary'),p);
+  const thr=take(ranked('weapon','Throwable'),p);
+  const arm=take(ranked('armor'),[0,2,1,3][p]);
+  const bst=take(boostPref.length?boostPref:D.boosters,p);
+  const pool=(n===1?['GR-8 Recoilless Rifle','Eagle Airstrike','A/G-16 Gatling Sentry','B-1 Supply Pack']:STRAT_POOLS[p%4]).filter(x=>byName(x));
+  const strong=D.strats.filter(s=>s.rating[S.fac]==='Strong').map(s=>s.name);
+  const strats=[];for(let i=0;i<4;i++)strats.push(take([...pool,...strong].map(x=>({name:x})),i));
+  players.push({role:ROLES[n][p],primary:prim,secondary:sec,throwable:thr,armor:arm,booster:bst,strats});
+ }
+ return players;
+}
+function applyPro(n,noRender){
+ S.teamSize=n;S.pro={n,fac:S.fac};S.locks={};
+ proPicks(n).forEach((pl,p)=>{
+  S.locks[p+':primary']=pl.primary;S.locks[p+':secondary']=pl.secondary;
+  S.locks[p+':throwable']=pl.throwable;S.locks[p+':armor']=pl.armor;S.locks[p+':booster']=pl.booster;
+  pl.strats.forEach((s,i)=>S.locks[p+':strat'+i]=s);
+ });
+ save();if(!noRender){render();const el=document.getElementById('proPlayers');if(el)el.scrollIntoView({behavior:'smooth'})}
+}
+function sharePro(){
+ const n=S.teamSize,players=teamPicks(n);
+ const txt=`★ PRO-STYLE LOADOUT (for fun) — vs ${FACS[S.fac]} (${n===1?'Pro Solo':'Pro Team of '+n})\n${PRO_FLAVOR[S.fac]}\n`+players.map((pl,p)=>{const b=proBio(n,p);
+ return `\n${pl.role} — ${b.call}\n${b.bio}\nPrimary: ${pl.primary}\nSecondary: ${pl.secondary}\nThrowable: ${pl.throwable}\nArmor: ${pl.armor}\nBooster: ${pl.booster}\nStratagems: ${pl.strats.join(', ')}`}).join('\n');
+ shareText(txt);
+}
+function proSection(n){
+ const active=S.pro&&S.pro.n===n&&S.pro.fac===S.fac;
+ return `<div class="band">★ Pro-style loadouts — for fun</div>
+ <p class="note">Top meta picks, pro-style. Fun archetypes — HD2 has no pro league, so no real pros were consulted. ${PRO_FLAVOR[S.fac]}</p>
+ <div class="progrid">${[1,2,3,4].map(k=>`<button class="probtn ${S.pro&&S.pro.n===k&&S.pro.fac===S.fac?'on':''}" onclick="applyPro(${k})">★ Pro ${k===1?'Solo':k}</button>`).join('')}</div>
+ ${active?`<button class="btn compact" onclick="sharePro()">⇪ Share pro loadout</button><p class="note">Loaded into the slots below — tap any slot to edit, unlock to let the team recalibrate.</p>`:''}`;
+}
+
 function vTeam(){
  const n=S.teamSize,players=teamPicks(n);
  $('#app').innerHTML=`${facBar()}<div class="band">Team loadout vs ${FACS[S.fac]}</div>
  ${car('team',[1,2,3,4],n,v=>{S.teamSize=v;render()},'Squad',['Solo','Team of 2','Team of 3','Team of 4'])}
  <p class="note">Tap a slot to change it — it locks, team recalibrates. No duplicates.</p>
- <div class="playerwrap">${players.map((pl,p)=>`<div class="player"><h3>${pl.role}</h3>
+ ${proSection(n)}
+ <div class="playerwrap" id="proPlayers">${players.map((pl,p)=>`<div class="player"><h3>${pl.role}</h3>${S.pro&&S.pro.n===n&&S.pro.fac===S.fac?`<div class="probio"><b>★ ${proBio(n,p).call}</b> — ${proBio(n,p).bio}</div>`:''}
  ${slotBtn(p,'primary','Primary',pl.primary)}${slotBtn(p,'secondary','Secondary',pl.secondary)}
  ${slotBtn(p,'throwable','Throwable',pl.throwable)}${slotBtn(p,'armor','Armor',pl.armor)}
  ${slotBtn(p,'booster','Booster',pl.booster)}
  ${pl.strats.map((s,i)=>slotBtn(p,'strat'+i,'Stratagem '+(i+1),s)).join('')}</div>`).join('')}</div>
  <button class="btn" onclick="shareLoadout(${n})">⇪ Share team loadout</button>
- <button class="btn dark" onclick="S.locks={};save();render()">Reset locks — back to recommended</button>`;
+ <button class="btn dark" onclick="S.locks={};S.pro=null;save();render()">Reset locks — back to recommended</button>`;
 }
 function editSlot(p,type){
  let list;
@@ -698,7 +755,7 @@ function notifyOn(){return (window.Android&&Android.getNotifyEnabled)?Android.ge
 function toggleNotify(){const on=!notifyOn();if(window.Android&&Android.setNotifyEnabled)Android.setNotifyEnabled(on);render()}
 function testNotify(){if(window.Android&&Android.testNotification)Android.testNotification();else alert('Order alerts need the native app; on iPhone the PWA shows live orders when opened.')}
 function saveUpdateUrl(){const u=$('#updUrl').value.trim();if(window.Android&&Android.setUpdateUrl)Android.setUpdateUrl(u);alert('Saved')}
-function appVersion(){return (window.Android&&Android.getVersion)?Android.getVersion():'2.8'}
+function appVersion(){return (window.Android&&Android.getVersion)?Android.getVersion():'2.9'}
 function updateBar(){return `<div class="updbar"><div class="grow"><b>Helldiver Loadouts v${appVersion()}</b><div id="updStatus">${esc(window._updStatus||'Updates check automatically on launch.')}</div></div><button class="updBtn" onclick="checkUpdates(true)">${window._updAvailable?'⬇ Update now':'⟳ Update'}</button></div>`}
 window.onUpdateStatus=function(msg){window._updStatus=msg;document.querySelectorAll('#updStatus').forEach(el=>el.textContent=msg)};
 window.onUpdateAvailable=function(v){window._updAvailable=v;document.querySelectorAll('.updBtn').forEach(el=>el.textContent='⬇ Update now'+(el.classList.contains('btn')?' to v'+v:''))};
