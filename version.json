@@ -1,1 +1,1 @@
-{"versionCode": 9, "versionName": "1.8", "url": "https://github.com/Flamehead130/helldiver-loadouts/releases/download/v1.8/HelldiverLoadouts.apk", "notes": "Crash fix: bulletproof launch, notification icon and alerts hardening."}
+{"versionCode": 10, "versionName": "1.9", "url": "https://github.com/Flamehead130/helldiver-loadouts/releases/download/v1.9/HelldiverLoadouts.apk", "notes": "Orders fix: Major Order card always visible with loading/error/retry states, live fetch fallback, last-updated time."}
