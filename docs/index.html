@@ -1,0 +1,715 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Helldiver Loadouts</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#07080a;--panel:#0e1013;--bar:#0a0b0d;--line:#2a2e35;--txt:#e8e6df;--mut:#9aa0a8;--gold:#f5d90a;--gold2:#c9a227;--orange:#ff7a1a}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Bahnschrift,"Arial Narrow",Arial,sans-serif;padding-bottom:calc(62px + env(safe-area-inset-bottom));font-size:15px}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(#171a1f,#0a0b0d);border-bottom:3px solid var(--gold);padding:7px 10px;display:flex;align-items:center;gap:8px}
+.skull{width:34px;height:34px;flex:none;border:2px solid var(--gold);display:grid;place-items:center;font-size:22px;color:var(--gold);background:#000}
+h1{font-size:16px;margin:0;letter-spacing:.8px;text-transform:uppercase;line-height:1.1;white-space:nowrap;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+h1 small{display:block;font-size:9px;color:var(--gold);letter-spacing:1.8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#backBtn{display:none;flex:none;background:#000;color:var(--gold);border:2px solid var(--gold);min-height:44px;padding:0 12px;font:inherit;font-weight:900;letter-spacing:1px;text-transform:uppercase;font-size:14px}
+#backBtn.show{display:block}
+.iconbtn{margin-left:auto;background:#000;color:var(--txt);border:1px solid var(--line);width:44px;height:44px;flex:none;font-size:19px}
+.iconbtn+.iconbtn{margin-left:0}
+main{padding:10px;max-width:900px;margin:auto}
+.hazard{height:8px;background:repeating-linear-gradient(45deg,var(--gold) 0 12px,#111 12px 24px);margin:10px 0}
+.band{background:repeating-linear-gradient(45deg,#22262d 0 8px,#14171c 8px 16px);padding:8px 10px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;font-size:14px;border-left:5px solid var(--gold);margin:14px 0 8px}
+.factions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.fbtn{background:var(--bar);border:1px solid var(--line);color:var(--txt);padding:10px 2px;min-height:44px;font:inherit;font-weight:700;letter-spacing:.3px;text-transform:uppercase;font-size:12px;white-space:nowrap;overflow:hidden}
+.fbtn.on{background:linear-gradient(90deg,var(--gold2),var(--gold));color:#fff;border-color:var(--gold);text-shadow:0 1px 2px #0008}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--gold2);padding:12px 10px;min-height:64px;text-align:left;color:var(--txt);font:inherit;width:100%}
+.card b{display:block;font-size:15px;letter-spacing:1px;text-transform:uppercase}
+.card span{color:var(--mut);font-size:13px}
+.row{display:flex;gap:8px;align-items:center;background:var(--bar);border-bottom:1px solid #1d2127;padding:7px 6px;min-height:58px;width:100%;text-align:left;color:var(--txt);font:inherit;border-top:0;border-left:0;border-right:0}
+.row:active{background:#191d23}
+.row img{width:58px;height:36px;object-fit:contain;background:#000;border:1px solid #23272f;flex:none}
+.row img.sq{width:40px;height:40px}.row img.arm{width:34px;height:46px}
+.rank{font-size:16px;font-weight:800;color:var(--mut);width:22px;text-align:center;flex:none}
+.grow{flex:1;min-width:0}.name{font-weight:700;font-size:15px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.why{color:var(--mut);font-size:12px;line-height:1.25;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tier{font-size:21px;font-weight:900;width:26px;text-align:center;flex:none}
+.tS{color:var(--gold)}.tA{color:#7ee081}.tB{color:#6ec3ff}.tC{color:#c9c9c9}.tD{color:#ff8a7a}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chip{flex:none;background:#000;border:1px solid var(--line);color:var(--txt);padding:10px 12px;min-height:44px;font:inherit;font-weight:700;letter-spacing:.6px;text-transform:uppercase;font-size:13px}
+.chip.on{background:linear-gradient(90deg,var(--gold2),var(--gold));color:#fff;border-color:var(--gold)}
+input[type=search],select{width:100%;background:#000;color:var(--txt);border:1px solid var(--line);padding:13px;font:inherit;font-size:16px;margin:6px 0 10px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#0a0b0df2;border-top:2px solid var(--gold);display:grid;grid-template-columns:repeat(5,1fr)}
+nav{padding-bottom:env(safe-area-inset-bottom)}nav button{background:none;border:0;color:var(--mut);font:inherit;font-size:10px;font-weight:700;letter-spacing:.4px;padding:6px 0 7px;min-height:56px;text-transform:uppercase;min-width:0;overflow:hidden}
+nav button b{display:block;font-size:17px;line-height:1.1;color:var(--txt)}
+nav button.on{color:var(--gold);background:linear-gradient(#26200a,#0a0b0d);box-shadow:inset 0 3px 0 var(--gold)}
+.detail img.big{width:100%;max-height:240px;object-fit:contain;background:#000;border:1px solid var(--line);padding:10px}
+.stat{display:flex;justify-content:space-between;gap:14px;background:var(--bar);padding:11px 12px;border-bottom:1px solid #1d2127}
+.stat span{color:var(--mut);text-transform:uppercase;letter-spacing:1px;font-size:13px}
+.btn{display:block;width:100%;padding:13px;min-height:48px;margin:10px 0;background:linear-gradient(90deg,var(--gold2),var(--gold));color:#fff;border:0;font:inherit;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;text-shadow:0 1px 2px #0007}
+.btn.dark{background:#161a20;border:1px solid var(--line);color:var(--txt);text-shadow:none}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.cmp .col{background:var(--panel);border-top:5px solid var(--orange);padding:10px;min-width:0}
+.cmp img{width:100%;height:90px;object-fit:contain;background:#000}
+.win{color:var(--gold);font-weight:800}
+.code{font-size:22px;letter-spacing:4px;color:var(--gold)}
+.player{background:var(--panel);border:1px solid var(--line);margin:12px 0}
+.player h3{margin:0;padding:11px 12px;background:linear-gradient(90deg,#2a2408,#111);letter-spacing:1.5px;text-transform:uppercase;font-size:15px}
+.slot{min-height:52px;display:flex;gap:10px;align-items:center;width:100%;background:var(--bar);color:var(--txt);border:0;border-bottom:1px solid #1d2127;padding:8px 10px;font:inherit;text-align:left}
+.slot img{width:50px;height:32px;object-fit:contain;background:#000;flex:none}
+.slot img.sq{width:40px;height:40px}.slot img.arm{width:32px;height:44px}
+.slot small{display:block;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;font-size:10px}
+.slot.locked{box-shadow:inset 4px 0 0 var(--gold);background:#17150c}
+.locktag{color:var(--gold);font-weight:800;font-size:11px}
+.slotwrap{display:flex;align-items:stretch;background:var(--bar);border-bottom:1px solid #1d2127}
+.slotwrap .slot{border-bottom:0;flex:1;min-width:0}
+.unlock{flex:none;background:#17150c;color:var(--gold);border:0;border-left:1px solid #3a3413;padding:0 14px;font:inherit;font-weight:800;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.sheet{position:fixed;inset:0;background:#000c;z-index:50;display:none}
+.sheet.open{display:block}
+.sheet .inner.compact{top:auto;max-height:92%}
+.sheet .inner{position:absolute;left:0;right:0;bottom:0;top:8%;background:#0d0f12;border-top:4px solid var(--gold);display:flex;flex-direction:column;overflow:hidden}
+.sheethead{flex:none;padding:12px 12px 0;background:#0d0f12;border-bottom:1px solid var(--line);z-index:2}
+.sheettitle{display:flex;align-items:stretch;gap:8px}
+.sheettitle .band{flex:1;margin:0;display:flex;align-items:center}
+.sheetx{flex:none;width:52px;min-height:52px;background:#000;color:var(--gold);border:2px solid var(--gold);font:inherit;font-size:24px;font-weight:900}
+.sheethead input[type=search]{margin:10px 0}
+#pickList{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 12px 12px}
+.sheetfoot{flex:none;position:sticky;bottom:0;background:#0a0b0d;border-top:3px solid var(--gold);padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:2;box-shadow:0 -8px 18px #000c}
+.sheetfoot .cur{color:var(--mut);font-size:13px;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheetfoot .cur b{color:var(--txt)}
+.sheetfoot .btn{margin:0;min-height:56px;font-size:17px}
+.sheetfoot .btn+.btn{margin-top:8px}
+.note{color:var(--mut);font-size:13px;line-height:1.45}
+.hero{background:linear-gradient(135deg,#1c1a0d,#0a0b0d 60%);border:1px solid #3a3413;padding:12px}
+.hero h2{margin:0 0 6px;text-transform:uppercase;letter-spacing:1px;font-size:19px;line-height:1.15}
+.fav{font-size:22px;background:none;border:0;color:var(--mut);padding:6px}
+.fav.on{color:var(--gold)}
+.ordercard{background:linear-gradient(135deg,#14202e,#0a0b0d 65%);border:1px solid #33506e;border-left:5px solid var(--gold);padding:12px;margin:10px 0;text-align:left;color:var(--txt);font:inherit;width:100%}
+.ordercard h2{margin:4px 0;text-transform:uppercase;letter-spacing:1.5px;font-size:18px}
+.ends{display:inline-block;background:var(--gold);color:#000;font-weight:900;padding:3px 9px;letter-spacing:1px}
+.live{color:#7ee081;font-weight:800;letter-spacing:1.5px;font-size:11px;text-transform:uppercase}
+.manual{color:var(--orange);font-weight:800;letter-spacing:1.5px;font-size:11px;text-transform:uppercase}
+.bar{height:14px;background:#050607;border:1px solid var(--line);margin:7px 0 3px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.bar.blue i{background:linear-gradient(90deg,#2d6fa3,#63b3e8)}
+.task{background:var(--bar);border-bottom:1px solid #1d2127;padding:11px 12px}
+.task b{text-transform:uppercase;letter-spacing:.6px}
+.task .done{color:#7ee081;font-weight:900}
+.stepper{display:grid;grid-template-columns:56px 1fr 56px;gap:8px;align-items:center;margin:10px 0}
+.stepper button{height:52px;background:#161a20;border:1px solid var(--line);color:var(--gold);font-size:26px;font-weight:900}
+.stepper div{text-align:center;font-size:24px;font-weight:900}
+input[type=text],input[type=number]{width:100%;background:#000;color:var(--txt);border:1px solid var(--line);padding:13px;font:inherit;font-size:16px;margin:6px 0 10px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.seg4{grid-template-columns:repeat(4,1fr)}
+.seg4 .fbtn{font-size:11px;padding:10px 0}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}.playerwrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}h1{font-size:19px}.row img{width:74px;height:44px}.name{font-size:16px}}
+@media(max-width:380px){.fbtn{font-size:11px}.row img{width:50px;height:32px}.rank{width:18px;font-size:14px}main{padding:8px}.card b{font-size:14px}}
+.updbar{display:flex;align-items:center;gap:10px;background:#10130a;border:1px solid #3a3413;padding:10px;margin:12px 0}
+.updbar .grow b{text-transform:uppercase;letter-spacing:1px}
+.updbar button{flex:none;background:linear-gradient(90deg,var(--gold2),var(--gold));color:#fff;border:0;min-height:44px;padding:10px 14px;font:inherit;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+#updStatus{color:var(--mut);font-size:12px}
+
+/* v1.7 phone-fit: no horizontal overflow/cutoff at 360-390px */
+html,body{overflow-x:hidden;max-width:100%}
+img{max-width:100%}
+header{gap:6px;padding:7px 8px}
+.skull{width:30px;height:30px;font-size:19px}
+h1{font-size:clamp(12px,3.7vw,16px);letter-spacing:.4px}
+h1 small{font-size:clamp(7px,2.2vw,9px);letter-spacing:1.1px}
+#backBtn{padding:0 9px;font-size:12px;letter-spacing:.5px}
+.iconbtn{width:40px;height:44px}
+.band{overflow-wrap:anywhere}
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.card{min-width:0}.card b,.card span{overflow-wrap:anywhere}
+.stat{align-items:flex-start;gap:10px;min-width:0}
+.stat span{flex:0 1 auto;min-width:0;overflow-wrap:anywhere}
+.stat b{flex:1 1 auto;min-width:0;text-align:right;overflow-wrap:anywhere;word-break:break-word;font-size:14px;line-height:1.3}
+.stat b.tier{width:auto}
+.cmp{gap:7px}
+.cmp .col{padding:8px;overflow:hidden}
+.cmp .col>b{display:block;font-size:14px;line-height:1.2;min-height:34px;overflow-wrap:anywhere}
+.cmp .stat{padding:8px 5px;gap:7px}
+.cmp .stat span{flex:0 0 40%;font-size:10px;letter-spacing:.4px;line-height:1.3;padding-top:2px}
+.cmp .stat b{font-size:13px}
+.cmp .note{font-size:12px;overflow-wrap:anywhere}
+select,input[type=search],input[type=text],input[type=number]{min-width:0;max-width:100%;text-overflow:ellipsis}
+.row .code{flex:none;font-size:14px;letter-spacing:1px}
+.slot{min-width:0}.slot b{overflow-wrap:anywhere;line-height:1.2}
+.player h3{font-size:13px;overflow-wrap:anywhere}
+.hero h2{font-size:clamp(16px,4.8vw,19px);overflow-wrap:anywhere}
+.ordercard{min-width:0}.ordercard h2{overflow-wrap:anywhere}
+.task b{overflow-wrap:anywhere}
+.updbar{flex-wrap:wrap}.updbar .grow{min-width:0}
+.sheettitle .band{min-width:0;overflow-wrap:anywhere}
+.seg .fbtn{font-size:11px}
+nav button{font-size:9px;letter-spacing:.2px;padding-left:1px;padding-right:1px}
+@media(max-width:380px){
+ .skull{display:none}
+ .cmp{gap:6px}.cmp .col{padding:6px}
+ .cmp .stat{padding:7px 4px;gap:5px}
+ .cmp .stat span{flex-basis:38%;font-size:9px}
+ .cmp .stat b{font-size:12px}
+ .cmp img{height:70px}
+ .stat{padding:10px 9px}
+ .slot img{width:42px}.slot img.sq{width:34px;height:34px}
+ .unlock{padding:0 9px;font-size:11px}
+}
+
+/* v2.1 compact Major Order card/buttons */
+#ordersPin{padding:8px 10px 0!important}
+#ordersPin .ordercard{padding:9px 10px}
+#ordersPin .ordercard h2{font-size:16px;margin:2px 0 5px;letter-spacing:1px}
+#ordersPin .ends{font-size:13px;padding:2px 7px}
+#ordersPin .why{font-size:12px;line-height:1.3}
+.ordbtns{display:flex;gap:8px;margin-top:8px}
+.ordbtns .btn{flex:1;margin:0;min-height:44px;height:44px;padding:0 12px;font-size:13px;letter-spacing:.8px;white-space:nowrap}
+.ordbtns .btn.refresh{flex:0 0 48px;width:48px;padding:0;font-size:19px;letter-spacing:0}
+.btn.compact{min-height:44px;height:44px;padding:0 12px;font-size:13px;letter-spacing:.8px;white-space:nowrap;margin:8px 0}
+
+/* v2.3 game-style arrow carousels + compact rows */
+.car{display:flex;align-items:stretch;gap:6px;margin:6px 0}
+.car .arr{flex:0 0 48px;min-height:44px;background:#000;border:1px solid var(--line);color:var(--gold);font:inherit;font-size:26px;font-weight:900;line-height:1;padding:0}
+.car .arr:active{background:linear-gradient(90deg,var(--gold2),var(--gold));color:#000}
+.car .lab{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(90deg,#17150c,#0a0b0d,#17150c);border:1px solid #3a3413;border-left:4px solid var(--gold);border-right:4px solid var(--gold);color:var(--gold);font-weight:900;letter-spacing:1.2px;text-transform:uppercase;font-size:15px;padding:0 6px;min-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:none;-webkit-user-select:none}
+.car .lab small{color:var(--mut);font-size:9px;letter-spacing:1.5px;font-weight:700;flex:none}
+.car .lab .pos{color:var(--mut);font-size:10px;letter-spacing:0;font-weight:700;flex:none}
+.band{padding:6px 10px;font-size:13px;margin:10px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{min-height:52px;padding:5px 6px;gap:7px}
+.row img{width:52px;height:32px}.row img.sq{width:36px;height:36px}.row img.arm{width:30px;height:42px}
+.name{font-size:14px;line-height:1.2;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.why{font-size:11.5px;line-height:1.25;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tier{font-size:18px;width:22px}
+.row .code{font-size:13px!important;letter-spacing:0;white-space:nowrap;text-align:right}
+.rank{width:20px;font-size:15px}
+.slot{min-height:48px;padding:6px 10px}
+.slot b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.slot .grow{min-width:0}
+.chip{min-height:40px;padding:8px 12px;font-size:12px}
+main{padding-bottom:20px}
+.note{font-size:12px}
+@media(max-width:380px){.car .arr{flex-basis:44px}.car .lab{font-size:13px;letter-spacing:.6px}.row img{width:46px;height:30px}.name{font-size:13.5px}}
+/* v2.4 tappable carousel center + direct-choice picker */
+.car .lab{font:inherit;cursor:pointer}
+.car .lab:active{background:linear-gradient(90deg,#2a2408,#17150c,#2a2408)}
+.car .lab .chev{color:var(--mut);font-size:11px;flex:none}
+#pickList{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.carpick{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:10px 14px;background:#0d0f12;border:0;border-bottom:1px solid var(--line);color:var(--txt);font:inherit;font-size:16px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;text-align:left}
+.carpick .pos{color:var(--mut);font-size:11px;font-weight:700;flex:none}
+.carpick .grow{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.carpick .tick{color:var(--gold);font-size:18px;flex:none;width:22px;text-align:center}
+.carpick.cur{background:linear-gradient(90deg,#2a2408,#17150c);color:var(--gold);box-shadow:inset 4px 0 0 var(--gold)}
+.carpick:active{background:#1c1a0c}
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07080a">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Helldiver">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>header{padding-top:calc(7px + env(safe-area-inset-top))}main{padding-left:calc(10px + env(safe-area-inset-left));padding-right:calc(10px + env(safe-area-inset-right))}
+#iosInstall{position:fixed;left:10px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:60;background:#111;border:2px solid #f5d90a;padding:12px;color:#e8e6df;font:600 14px Arial}
+#iosInstall button{float:right;background:#f5d90a;border:0;padding:8px 12px;font-weight:900}</style></head><body>
+<header><button id="backBtn" onclick="goBack()" aria-label="Back">← Back</button><div class="skull">☠</div><h1>Helldiver Loadouts<small>Weaponry • Armor • Teams</small></h1>
+<button class="iconbtn" onclick="go('search')" aria-label="Search">⌕</button>
+<button class="iconbtn" onclick="shareApp()" aria-label="Share">⇪</button></header>
+<div id="ordersPin" style="padding:10px 10px 0"><div class="ordercard" style="margin:0" onclick="go('orders')">
+<span class="live">◎ MAJOR ORDER — LIVE</span>
+<div id="ordPinBody"><h2>Major Order</h2><div class="why">Loading live order…</div></div>
+<div class="ordbtns">
+<button class="btn" onclick="event.stopPropagation();go('orders')">View orders ›</button>
+<button class="btn dark refresh" aria-label="Refresh Major Order" title="Refresh" onclick="event.stopPropagation();fetchOrders(true)">↻</button></div>
+</div></div>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="inner" id="sheetInner"></div></div>
+<script src="data.js"></script>
+<script>
+const D=window.DATA, $=s=>document.querySelector(s);
+const safeParse=(v,f)=>{try{const x=JSON.parse(v);return x==null?f:x}catch(e){return f}};
+const FACS={T:'Terminids',A:'Automatons',I:'Illuminate'};
+let S={view:'home',fac:localStorage.fac||'T',slot:'Primary',cat:'All',acat:'All',scat:'All',teamSize:4,locks:safeParse(localStorage.locks,{}),cmpA:'',cmpB:'',q:''};
+let ORD=safeParse(localStorage.ordersCache,null), ordState='loading', ordError='', ordTried=false;
+if(ORD&&(!ORD.assignments||!ORD.assignments.length)){ORD=null;try{delete localStorage.ordersCache}catch(e){}}
+if(ORD)ordState='cached';
+let personal=safeParse(localStorage.personal,null);
+const todayStr=()=>new Date().toLocaleDateString('en-CA');
+if(!personal)personal={text:'Kill 10 Enemies using the Expendable Anti-Tank',target:10,progress:0,date:todayStr()};
+if(personal.date!==todayStr()){personal.progress=0;personal.date=todayStr()}
+function savePersonal(){localStorage.personal=JSON.stringify(personal)}
+savePersonal();
+let favs=new Set(safeParse(localStorage.favs,[])), recent=safeParse(localStorage.recent,[]);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tier=sc=>sc>=90?'S':sc>=84?'A':sc>=76?'B':sc>=68?'C':'D';
+const score=it=>it.scores[S.fac];
+const ranked=(kind,slot)=>D.items.filter(i=>i.kind===kind&&(!slot||i.slot===slot)).sort((a,b)=>score(b)-score(a));
+const byName=n=>D.items.find(i=>i.name===n)||D.strats.find(i=>i.name===n)||D.boosters.find(i=>i.name===n);
+function save(){localStorage.fac=S.fac;localStorage.locks=JSON.stringify(S.locks);localStorage.favs=JSON.stringify([...favs]);localStorage.recent=JSON.stringify(recent)}
+const APP_DL='https://github.com/Flamehead130/helldiver-loadouts/releases/latest/download/HelldiverLoadouts.apk';
+const APP_REPO='https://github.com/Flamehead130/helldiver-loadouts';
+const APP_FOOTER='\n\nGet Helldiver Loadouts: '+APP_DL;
+function shareText(t){if(!t.includes(APP_DL))t+=APP_FOOTER;if(window.Android&&Android.share)Android.share(t);else if(navigator.share)navigator.share({text:t});else{navigator.clipboard&&navigator.clipboard.writeText(t);alert('Copied to clipboard')}}
+const APP_DESC='Helldiver Loadouts — Helldivers 2 weapon, armor, stratagem and team loadout companion.';
+function shareAppFile(){const t=APP_DESC+' APK attached, or download it here:\n'+APP_DL+'\nMore info / updates: '+APP_REPO;if(window.Android&&Android.shareApp)Android.shareApp(t);else shareText(t)}
+function shareViaText(){const t=APP_DESC+' Download / install here:\n'+APP_DL;closeSheet();if(window.Android&&Android.shareViaText)Android.shareViaText(t);else shareText(t)}
+function shareApp(){const inner=$('#sheetInner');inner.className='inner compact';
+ inner.innerHTML=`<div class="sheethead"><div class="sheettitle"><div class="band">Share Helldiver Loadouts</div><button class="sheetx" onclick="closeSheet()" aria-label="Close share">✕</button></div></div>
+ <div style="padding:4px 12px 12px">
+ <button class="btn" onclick="shareViaText()">💬 Share via text</button>
+ <p class="note">Opens your texting app with the download link ready to send. Texts can't carry the APK file, so the link does the job.</p>
+ <button class="btn dark" onclick="closeSheet();shareAppFile()">⇪ Share APK file + link</button>
+ <p class="note">Attaches the app itself — best for Messenger, email and other apps that accept files.</p>
+ </div>
+ <div class="sheetfoot"><button class="btn dark" onclick="closeSheet()">✕ Cancel</button></div>`;
+ $('#sheet').classList.add('open')}
+window._cars={};
+function car(id,vals,cur,cb,prefix,labels){window._cars[id]={vals,cur,cb,prefix:prefix||'',labels:labels||vals};
+ const i=Math.max(0,vals.findIndex(v=>String(v)===String(cur)));
+ const lab=labels?labels[i]:vals[i];
+ return `<div class="car" ontouchstart="carTouch(event,'${id}')" ontouchend="carSwipe(event,'${id}')">
+ <button class="arr" aria-label="Previous" onclick="carStep('${id}',-1)">\u2039</button>
+ <button class="lab" aria-haspopup="listbox" aria-label="Choose ${esc(prefix||'option')}: ${esc(lab)}. Tap to pick directly" onclick="carPick('${id}')">${prefix?`<small>${prefix}</small>`:''}<span style="overflow:hidden;text-overflow:ellipsis">${esc(lab)}</span><span class="pos">${i+1}/${vals.length}</span><span class="chev">▾</span></button>
+ <button class="arr" aria-label="Next" onclick="carStep('${id}',1)">\u203a</button></div>`}
+function carStep(id,d){const c=window._cars[id];if(!c)return;
+ const i=c.vals.findIndex(v=>String(v)===String(c.cur));
+ c.cur=c.vals[(i+d+c.vals.length)%c.vals.length];c.cb(c.cur)}
+function carPick(id){const c=window._cars[id];if(!c)return;
+ if(Date.now()-(window._carSwiped||0)<450)return;
+ const title='Choose '+(c.prefix==='VS'?'Faction':c.prefix||'option');
+ $('#sheetInner').className='inner';$('#sheetInner').innerHTML=`<div class="sheethead">
+ <div class="sheettitle"><div class="band">${esc(title)}</div><button class="sheetx" onclick="closeSheet()" aria-label="Close picker">✕</button></div></div>
+ <div id="pickList" role="listbox" aria-label="${esc(title)}">${c.vals.map((v,i)=>{
+  const cur=String(v)===String(c.cur);
+  return `<button class="carpick${cur?' cur':''}" role="option" aria-selected="${cur}" onclick="carChoose('${id}',${i})"><span class="pos">${i+1}/${c.vals.length}</span><span class="grow">${esc(c.labels[i])}</span><span class="tick">${cur?'✓':''}</span></button>`}).join('')}</div>
+ <div class="sheetfoot"><button class="btn dark" onclick="closeSheet()">✕ Cancel</button></div>`;
+ $('#sheet').classList.add('open');
+ const curEl=$('#pickList .carpick.cur');if(curEl)curEl.scrollIntoView({block:'center'})}
+function carChoose(id,i){const c=window._cars[id];if(!c||i<0||i>=c.vals.length)return;
+ c.cur=c.vals[i];closeSheet();c.cb(c.cur)}
+function carTouch(e,id){window._carX=e.changedTouches[0].clientX}
+function carSwipe(e,id){const dx=e.changedTouches[0].clientX-(window._carX||0);
+ if(Math.abs(dx)>42){window._carSwiped=Date.now();carStep(id,dx<0?1:-1)}}
+function setFac(k){S.fac=k;save();render()}
+function facBar(){return car('fac',Object.keys(FACS),S.fac,setFac,'VS',Object.values(FACS))}
+function itemRow(it,r){const sc=score(it);return `<button class="row" onclick="detail('${esc(it.name).replace(/'/g,"\\'")}')">
+${it.icon?`<img class="${it.kind==='armor'?'arm':''}" src="${it.icon}">`:''}<div class="rank">${r||''}</div>
+<div class="grow"><div class="name">${esc(it.name)}</div><div class="why">${esc(it.why)}</div></div>
+<div class="tier t${tier(sc)}">${tier(sc)}</div></button>`}
+function stratRow(s){const arrows={U:'↑',D:'↓',L:'←',R:'→'};return `<button class="row" onclick="stratDetail('${esc(s.name).replace(/'/g,"\\'")}')">
+${s.icon?`<img class="sq" src="${s.icon}">`:''}<div class="grow"><div class="name">${esc(s.name)}</div>
+<div class="why">${esc(s.cat)} • ${s.cd?Math.floor(s.cd/60)+':'+String(s.cd%60).padStart(2,'0')+' cooldown':'—'} • vs ${FACS[S.fac]}: ${s.rating[S.fac]||'—'}</div></div>
+<div class="code">${[...s.code].map(c=>arrows[c]).join('')}</div></button>`}
+let navStack=[];
+function updateBack(){$('#backBtn').classList.toggle('show',S.view!=='home'||!!window._detailOpen)}
+function go(v){if(v!==S.view)navStack.push({view:S.view});S.view=v;render();scrollTo(0,0)}
+function goBack(){const prev=navStack.pop();
+ if(window._detailOpen&&(!prev||!prev.detail)){render();scrollTo(0,0);return}
+ if(!prev){if(S.view!=='home'){S.view='home';render();scrollTo(0,0)}return}
+ S.view=prev.view;
+ if(prev.detail){(prev.strat?stratDetail:detail)(prev.detail)}else{render()}
+ scrollTo(0,0)}
+function render(){window._detailOpen=false;updateBack();updateOrdersPin();
+ const nav=[['home','⌂','Home'],['weapons','⚔','Weapons'],['armor','⛨','Armor'],['team','👥','Team'],['strats','⬇','Strats']];
+ $('#nav').innerHTML=nav.map(n=>`<button class="${S.view===n[0]?'on':''}" onclick="go('${n[0]}')"><b>${n[1]}</b>${n[2]}</button>`).join('');
+ ({home:vHome,weapons:vWeapons,armor:vArmor,team:vTeam,strats:vStrats,compare:vCompare,orders:vOrders,search:vSearch,favs:vFavs,settings:vSettings}[S.view]||vHome)();
+}
+function vHome(){
+ const p=ranked('weapon','Primary')[0],sec=ranked('weapon','Secondary')[0],th=ranked('weapon','Throwable')[0],ar=ranked('armor')[0];
+ const st=teamPicks(1)[0];
+ $('#app').innerHTML=`${facBar()}<div class="hazard"></div>
+ <div class="hero"><h2>Start here — vs ${FACS[S.fac]}</h2><p class="note">New or returning? Run this. It covers crowds, armor and objectives. Tap anything to dig deeper.</p>
+ ${itemRow(p,1)}${itemRow(sec,2)}${itemRow(th,3)}${itemRow(ar,4)}
+ <div class="band">Your 4 stratagems</div>${st.strats.map(n=>stratRow(byName(n))).join('')}
+ <button class="btn" onclick="shareLoadout(1)">⇪ Share this loadout</button></div>
+ <div class="band">Dig deeper</div><div class="grid">
+ <button class="card" onclick="go('weapons')"><b>Best Weapons</b><span>109 ranked by faction</span></button>
+ <button class="card" onclick="go('armor')"><b>Best Armor</b><span>115 sets, passives explained</span></button>
+ <button class="card" onclick="go('team')"><b>Team Loadouts</b><span>Solo, 2, 3 or 4 players</span></button>
+ <button class="card" onclick="go('strats')"><b>Stratagems</b><span>Codes, cooldowns, ratings</span></button>
+ <button class="card" onclick="go('orders')"><b>Orders</b><span>Live Major Order + your Personal Order</span></button>
+ <button class="card" onclick="go('compare')"><b>Compare A / B</b><span>Side-by-side stats</span></button>
+ <button class="card" onclick="go('favs')"><b>★ Favorites</b><span>${favs.size} saved • recent picks</span></button></div>
+ <div class="band">Top primary right now</div>${itemRow(p,1)}
+ <p class="note">Patch ${D.patch} data. Tiers are community-consensus rankings, not official Arrowhead numbers. Works fully offline.</p>
+ ${updateBar()}
+ <button class="btn dark" onclick="go('settings')">Settings</button>`;
+}
+function chips(vals,cur,key,prefix){return car('chip_'+key,vals,cur,v=>setChip(key,v),prefix||'')}
+function setChip(key,v){S[key]=v;if(key==='slot')S.cat='All';render()}
+function vWeapons(){
+ const cats=['All',...new Set(D.items.filter(i=>i.slot===S.slot).map(i=>i.cat))];
+ let list=ranked('weapon',S.slot).filter(i=>S.cat==='All'||i.cat===S.cat);
+ $('#app').innerHTML=`${facBar()}<div class="band">Weaponry vs ${FACS[S.fac]}</div>
+ ${chips(['Primary','Secondary','Throwable'],S.slot,'slot','Slot')}
+ ${chips(cats,S.cat,'cat','Type')}
+ <p class="note">${list.length} shown, best first. Tap for stats.</p>
+ ${list.map((it,i)=>itemRow(it,i+1)).join('')}`;
+}
+function vArmor(){
+ const cats=['All','Light','Medium','Heavy'];
+ let list=ranked('armor').filter(i=>S.acat==='All'||i.cat===S.acat);
+ $('#app').innerHTML=`${facBar()}<div class="band">Armor vs ${FACS[S.fac]}</div>
+ ${chips(cats,S.acat,'acat','Weight')}
+ <p class="note">Light = fast, Heavy = tanky. Passive matters most.</p>
+ ${list.map((it,i)=>itemRow(it,i+1)).join('')}`;
+}
+function vStrats(){
+ const cats=['All',...new Set(D.strats.map(s=>s.cat))];
+ let list=D.strats.filter(s=>S.scat==='All'||s.cat===S.scat);
+ const rv={Strong:3,Good:2,Weak:1,'':0};
+ list=[...list].sort((a,b)=>rv[b.rating[S.fac]]-rv[a.rating[S.fac]]);
+ $('#app').innerHTML=`${facBar()}<div class="band">Stratagems vs ${FACS[S.fac]}</div>
+ ${chips(cats,S.scat,'scat','Category')}${list.map(stratRow).join('')}`;
+}
+function detail(name){if(!window._detailOpen)navStack.push({view:S.view});window._detailOpen=true;updateBack();
+ const it=byName(name); if(!it)return;
+ recent=[name,...recent.filter(x=>x!==name)].slice(0,12);save();
+ const rows=it.kind==='armor'
+  ?[['Weight class',it.cat],['Armor rating',it.dmg],['Speed',it.rof],['Stamina',it.mag],['Passive',it.pen]]
+  :[['Slot',it.slot],['Category',it.cat],['Damage',it.dmg],['Fire rate',it.rof],['Magazine',it.mag],['Penetration',it.pen]];
+ $('#app').innerHTML=`<button class="chip" onclick="goBack()">← Back</button>
+ <div class="detail"><div class="band">${esc(it.name)}</div>
+ ${it.icon?`<img class="big" src="${it.icon}">`:''}
+ <p>${esc(it.why)}</p>
+ ${rows.map(r=>`<div class="stat"><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('')}
+ <div class="band">Faction tiers</div>
+ ${Object.entries(FACS).map(([k,v])=>`<div class="stat"><span>${v}</span><b class="tier t${tier(it.scores[k])}" style="font-size:20px">${tier(it.scores[k])} (${it.scores[k]})</b></div>`).join('')}
+ <button class="btn" onclick="toggleFav('${esc(name).replace(/'/g,"\\'")}')">${favs.has(name)?'★ Saved — tap to remove':'☆ Save to favorites'}</button>
+ <button class="btn dark" onclick="S.cmpA='${esc(name).replace(/'/g,"\\'")}';go('compare')">Compare this vs…</button>
+ <button class="btn dark" onclick="shareText('${esc(name).replace(/'/g,"\\'")} — ${tier(score(it))}-tier vs ${FACS[S.fac]} in Helldiver Loadouts: ${esc(it.why).replace(/'/g,"\\'")}')">⇪ Share</button></div>`;
+ scrollTo(0,0);
+}
+function toggleFav(n){favs.has(n)?favs.delete(n):favs.add(n);save();detail(n)}
+function stratDetail(name){if(!window._detailOpen)navStack.push({view:S.view});window._detailOpen=true;updateBack();
+ const s=byName(name);const arrows={U:'↑',D:'↓',L:'←',R:'→'};
+ recent=[name,...recent.filter(x=>x!==name)].slice(0,12);save();
+ $('#app').innerHTML=`<button class="chip" onclick="goBack()">← Back</button>
+ <div class="detail"><div class="band">${esc(s.name)}</div>
+ ${s.icon?`<img class="big" src="${s.icon}" style="max-height:180px">`:''}
+ <div class="stat"><span>Code</span><b class="code">${[...s.code].map(c=>arrows[c]).join(' ')}</b></div>
+ <div class="stat"><span>Category</span><b>${esc(s.cat)}</b></div>
+ <div class="stat"><span>Cooldown</span><b>${s.cd?Math.floor(s.cd/60)+'m '+String(s.cd%60).padStart(2,'0')+'s':'—'}${s.uses?' • '+s.uses+' uses':''}</b></div>
+ ${Object.entries(FACS).map(([k,v])=>`<div class="stat"><span>vs ${v}</span><b>${s.rating[k]||'—'}</b></div>`).join('')}
+ <p class="note" style="white-space:pre-line">${esc(s.info)}</p>
+ <button class="btn" onclick="toggleFavS('${esc(name).replace(/'/g,"\\'")}')">${favs.has(name)?'★ Saved':'☆ Save to favorites'}</button>
+ <button class="btn dark" onclick="shareText('${esc(name).replace(/'/g,"\\'")} ${[...s.code].map(c=>arrows[c]).join('')} — via Helldiver Loadouts')">⇪ Share code</button></div>`;
+ scrollTo(0,0);
+}
+function toggleFavS(n){favs.has(n)?favs.delete(n):favs.add(n);save();stratDetail(n)}
+function vCompare(){
+ const all=[...ranked('weapon'),...ranked('armor')];
+ if(!S.cmpA)S.cmpA=all[0].name; if(!S.cmpB)S.cmpB=all[1].name;
+ const A=byName(S.cmpA),B=byName(S.cmpB);
+ const opts=sel=>all.map(i=>`<option ${i.name===sel?'selected':''}>${esc(i.name)}</option>`).join('');
+ const col=(it,other)=>`<div class="col"><b>${esc(it.name)}</b>${it.icon?`<img src="${it.icon}">`:''}
+  <div class="stat"><span>Tier</span><b class="${score(it)>=score(other)?'win':''}">${tier(score(it))} (${score(it)})</b></div>
+  <div class="stat"><span>${it.kind==='armor'?'Armor':'Damage'}</span><b>${esc(it.dmg)}</b></div>
+  <div class="stat"><span>${it.kind==='armor'?'Speed':'Fire rate'}</span><b>${esc(it.rof)}</b></div>
+  <div class="stat"><span>${it.kind==='armor'?'Stamina':'Mag'}</span><b>${esc(it.mag)}</b></div>
+  <div class="stat"><span>${it.kind==='armor'?'Passive':'Pen'}</span><b>${esc(it.pen)}</b></div>
+  <p class="note">${esc(it.why)}</p></div>`;
+ $('#app').innerHTML=`${facBar()}<div class="band">Compare A / B</div>
+ <label class="note">A</label><select onchange="S.cmpA=this.value;render()">${opts(S.cmpA)}</select>
+ <label class="note">B</label><select onchange="S.cmpB=this.value;render()">${opts(S.cmpB)}</select>
+ <div class="cmp">${col(A,B)}${col(B,A)}</div>
+ <button class="btn" onclick="shareText('Compare vs ${FACS[S.fac]}: ${esc(A.name)} (${tier(score(A))}) vs ${esc(B.name)} (${tier(score(B))}) — Helldiver Loadouts')">⇪ Share comparison</button>`;
+}
+/* ---- Team loadouts ---- */
+const ROLES={1:['SOLO — ALL-ROUNDER'],2:['PLAYER 1 — ANTI-TANK','PLAYER 2 — CROWD CONTROL / SUPPORT'],3:['PLAYER 1 — ANTI-TANK','PLAYER 2 — CROWD CONTROL','PLAYER 3 — SUPPORT / SCOUT'],
+4:['PLAYER 1 — ANTI-TANK','PLAYER 2 — CROWD CONTROL','PLAYER 3 — SUPPORT / RESUPPLY','PLAYER 4 — SCOUT / OBJECTIVES']};
+const STRAT_POOLS=[
+ ['GR-8 Recoilless Rifle','FAF-14 Spear','LAS-99 Quasar Cannon','EAT-17 Expendable Anti-Tank','MLS-4X Commando','Orbital Railcannon Strike','Eagle 500kg Bomb','Orbital Laser'],
+ ['A/G-16 Gatling Sentry','Eagle Cluster Bomb','Eagle Napalm Airstrike','Orbital Gas Strike','FLAM-40 Flamethrower','MG-43 Machine Gun','Orbital Airburst Strike','A/M-12 Mortar Sentry'],
+ ['B-1 Supply Pack','AX/AR-23 Guard Dog','SH-32 Shield Generator Pack','Eagle Airstrike','Orbital Precision Strike','AC-8 Autocannon','FX-12 Shield Generator Relay','Eagle Strafing Run'],
+ ['LIFT-850 Jump Pack','Eagle Smoke Strike','Orbital EMS Strike','APW-1 Anti-Materiel Rifle','RS-422 Railgun','Eagle 110mm Rocket Pods','Orbital Gatling Barrage','AX/LAS-5 Guard Dog Rover']];
+function pickUnused(list,used,offset){for(let i=0;i<list.length;i++){const c=list[(i+offset)%list.length];if(!used.has(c.name||c))return c}return list[0]}
+function teamPicks(n){
+ const used=new Set(),players=[];
+ // reserve locks first
+ Object.entries(S.locks).forEach(([k,v])=>{if(+k.split(':')[0]<n)used.add(v)});
+ for(let p=0;p<n;p++){
+  const L=t=>S.locks[p+':'+t];
+  const get=(type,list)=>{let v=L(type);if(!v){const c=pickUnused(list,used,p);v=c.name||c}used.add(v);return v};
+  const prim=get('primary',ranked('weapon','Primary'));
+  const sec=get('secondary',ranked('weapon','Secondary'));
+  const thr=get('throwable',ranked('weapon','Throwable'));
+  const arm=get('armor',ranked('armor'));
+  const bst=get('booster',D.boosters);
+  const pool2=['MG-43 Machine Gun','A/G-16 Gatling Sentry','B-1 Supply Pack','Orbital Gas Strike','FLAM-40 Flamethrower','Eagle Cluster Bomb','SH-32 Shield Generator Pack','Orbital Airburst Strike'];
+  const pool=[...(n===1?['GR-8 Recoilless Rifle','Eagle Airstrike','A/G-16 Gatling Sentry','B-1 Supply Pack','Orbital Laser','Eagle 500kg Bomb','AX/AR-23 Guard Dog','Orbital Precision Strike']:(n===2&&p===1)?pool2:STRAT_POOLS[p%4]),...D.strats.filter(s=>s.rating[S.fac]==='Strong').map(s=>s.name)];
+  const strats=[];
+  for(let i=0;i<4;i++){let v=L('strat'+i);if(!v)v=pickUnused(pool.map(x=>({name:x})),used,i).name;used.add(v);strats.push(v)}
+  players.push({role:ROLES[n][p],primary:prim,secondary:sec,throwable:thr,armor:arm,booster:bst,strats});
+ }
+ return players;
+}
+function slotBtn(p,type,label,name){
+ const it=byName(name),locked=!!S.locks[p+':'+type];
+ const cls=type==='armor'?'arm':(type.startsWith('strat')||type==='booster')?'sq':'';
+ return `<div class="slotwrap"><button class="slot ${locked?'locked':''}" onclick="editSlot(${p},'${type}')">
+ ${it&&it.icon?`<img class="${cls}" src="${it.icon}">`:''}
+ <span class="grow"><small>${label}${locked?' <span class="locktag">[LOCKED]</span>':''}</small><b>${esc(name)}</b></span><span>›</span></button>${locked?`<button class="unlock" onclick="unlockSlot(${p},'${type}')">🔓 Unlock</button>`:''}</div>`;
+}
+function vTeam(){
+ const n=S.teamSize,players=teamPicks(n);
+ $('#app').innerHTML=`${facBar()}<div class="band">Team loadout vs ${FACS[S.fac]}</div>
+ ${car('team',[1,2,3,4],n,v=>{S.teamSize=v;render()},'Squad',['Solo','Team of 2','Team of 3','Team of 4'])}
+ <p class="note">Tap a slot to change it — it locks, team recalibrates. No duplicates.</p>
+ <div class="playerwrap">${players.map((pl,p)=>`<div class="player"><h3>${pl.role}</h3>
+ ${slotBtn(p,'primary','Primary',pl.primary)}${slotBtn(p,'secondary','Secondary',pl.secondary)}
+ ${slotBtn(p,'throwable','Throwable',pl.throwable)}${slotBtn(p,'armor','Armor',pl.armor)}
+ ${slotBtn(p,'booster','Booster',pl.booster)}
+ ${pl.strats.map((s,i)=>slotBtn(p,'strat'+i,'Stratagem '+(i+1),s)).join('')}</div>`).join('')}</div>
+ <button class="btn" onclick="shareLoadout(${n})">⇪ Share team loadout</button>
+ <button class="btn dark" onclick="S.locks={};save();render()">Reset locks — back to recommended</button>`;
+}
+function editSlot(p,type){
+ let list;
+ if(type==='primary')list=ranked('weapon','Primary');
+ else if(type==='secondary')list=ranked('weapon','Secondary');
+ else if(type==='throwable')list=ranked('weapon','Throwable');
+ else if(type==='armor')list=ranked('armor');
+ else if(type==='booster')list=D.boosters;
+ else list=[...D.strats].sort((a,b)=>({Strong:3,Good:2,Weak:1,'':0}[b.rating[S.fac]]-{Strong:3,Good:2,Weak:1,'':0}[a.rating[S.fac]]));
+ const locked=S.locks[p+':'+type];
+ const pl=teamPicks(S.teamSize)[p];
+ const current=locked||(type.startsWith('strat')?pl.strats[+type.slice(5)]:pl[type])||'—';
+ window._pick={p,type,list};
+ $('#sheetInner').className='inner';$('#sheetInner').innerHTML=`<div class="sheethead">
+ <div class="sheettitle"><div class="band">Pick ${type} — Player ${p+1}</div><button class="sheetx" onclick="closeSheet()" aria-label="Close picker">✕</button></div>
+ <input type="search" id="pickQ" placeholder="Search to add — type a name…" oninput="filterPick(this.value)"></div>
+ <div id="pickList"></div>
+ <div class="sheetfoot"><div class="cur">Current: <b>${esc(current)}</b>${locked?' <span class="locktag">[LOCKED]</span>':''}</div>
+ ${locked?`<button class="btn" onclick="unlockSlot(${p},'${type}');closeSheet()">🔓 Unlock this slot</button>`:''}
+ <button class="btn dark" onclick="closeSheet()">✕ Cancel</button></div>`;
+ $('#sheet').classList.add('open');filterPick('');
+ const inp=$('#pickQ');if(inp)inp.focus();
+}
+function itemRowPick(it,p,type){const sc=score(it);return `<button class="row" onclick="setLock(${p},'${type}','${esc(it.name).replace(/'/g,"\\'")}')">
+${it.icon?`<img class="${it.kind==='armor'?'arm':''}" src="${it.icon}">`:''}<div class="grow"><div class="name">${esc(it.name)}</div><div class="why">${esc(it.why||it.info||'')}</div></div>
+<div class="tier t${tier(sc)}">${tier(sc)}</div></button>`}
+function stratRowPick(s,p,type){return `<button class="row" onclick="setLock(${p},'${type}','${esc(s.name).replace(/'/g,"\\'")}')">
+${s.icon?`<img class="sq" src="${s.icon}">`:''}<div class="grow"><div class="name">${esc(s.name)}</div><div class="why">${esc(s.cat)} • vs ${FACS[S.fac]}: ${s.rating[S.fac]||'—'}</div></div></button>`}
+function setLock(p,type,name){S.locks[p+':'+type]=name;save();closeSheet();render()}
+function unlockSlot(p,type){delete S.locks[p+':'+type];save();render()}
+function filterPick(q){const {p,type,list}=window._pick;q=(q||'').toLowerCase();
+ const hits=list.filter(it=>it.name.toLowerCase().includes(q));
+ $('#pickList').innerHTML=hits.length?hits.map(it=>it.scores?itemRowPick(it,p,type):stratRowPick(it,p,type)).join(''):'<p class="note">No matches — try a shorter search.</p>'}
+function closeSheet(){$('#sheet').classList.remove('open');const i=$('#pickQ');if(i)i.blur()}
+window.handleBack=function(){
+ if($('#sheet').classList.contains('open')){closeSheet();return true}
+ if(window._detailOpen||navStack.length){goBack();return true}
+ if(S.view!=='home'){S.view='home';render();scrollTo(0,0);return true}
+ return false};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')window.handleBack()});
+function shareLoadout(n){
+ const players=teamPicks(n);
+ const txt=`HELLDIVER LOADOUTS — vs ${FACS[S.fac]} (${n===1?'Solo':'Team of '+n})\n`+players.map(pl=>
+ `\n${pl.role}\nPrimary: ${pl.primary}\nSecondary: ${pl.secondary}\nThrowable: ${pl.throwable}\nArmor: ${pl.armor}\nBooster: ${pl.booster}\nStratagems: ${pl.strats.join(', ')}`).join('\n');
+ shareText(txt);
+}
+
+/* ---- Orders: live Major Order (community API) + manual Personal Order ---- */
+const loc=v=>!v?'':typeof v==='string'?v:(v['en-US']||Object.values(v)[0]||'');
+const fmtN=n=>Number(n||0).toLocaleString('en-US');
+function countdown(exp){const ms=new Date(exp)-Date.now();if(isNaN(ms))return'';if(ms<=0)return'EXPIRED';
+ const m=Math.floor(ms/60000),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60;
+ return d>0?`ENDS IN ${d}D ${h}H`:h>0?`ENDS IN ${h}H ${mm}M`:`ENDS IN ${mm}M`}
+function rewardText(a){const rs=a.rewards&&a.rewards.length?a.rewards:(a.reward?[a.reward]:[]);
+ return rs.map(r=>`${fmtN(r.amount)} ${r.type===1?'WARBOND MEDALS':'REWARD'}`).join(' + ')||'—'}
+function planetOf(idx){return ORD&&ORD.planets?ORD.planets.find(p=>p.index===idx):null}
+function taskInfo(a,i){
+ const t=a.tasks[i]||{},vals={},prog=(a.progress||[])[i]||0;
+ (t.valueTypes||[]).forEach((vt,j)=>vals[vt]=t.values[j]);
+ const planet=planetOf(vals[12]),pname=planet?loc(planet.name):(vals[12]!=null?'Planet #'+vals[12]:'');
+ const fac={1:'Humans',2:'Terminids',3:'Automatons',4:'Illuminate'}[vals[1]]||'';
+ const target=vals[3]||0;
+ let label;
+ if(t.type===11)label=`Liberate ${pname}`;
+ else if(t.type===12)label=`Defend ${pname}${fac?' from the '+fac:''}`;
+ else if(t.type===13)label=`Hold ${pname} when the order expires`;
+ else if(t.type===3)label=`Eradicate ${fmtN(target)} ${fac||'enemies'}`;
+ else if(t.type===2)label=`Complete ${fmtN(target)} operations${fac?' vs '+fac:''}${pname?' on '+pname:''}`;
+ else if(t.type===7)label=`Complete ${fmtN(target)} missions`;
+ else if(t.type===9)label=`Extract ${fmtN(target)} samples${pname?' on '+pname:''}`;
+ else label=`Objective ${i+1}${pname?' — '+pname:''}${target?' — '+fmtN(target):''}`;
+ const done=target>0&&prog>=target;
+ let pct=null,sub='';
+ if(planet&&[11,12,13].includes(t.type)){
+   const lib=planet.currentOwner==='Humans'?100:(planet.maxHealth?100*(1-planet.health/planet.maxHealth):0);
+   pct=Math.max(0,Math.min(100,lib));
+   sub=`${planet.currentOwner||''}${planet.biome&&planet.biome.name?' • '+planet.biome.name:''}${planet.sector?' • '+planet.sector:''} • ${pct.toFixed(1)}% liberated`;
+   if(planet.statistics&&planet.statistics.playerCount!=null)sub+=` • ${fmtN(planet.statistics.playerCount)} divers`;
+   if(planet.event&&planet.event.endTime)sub+=` • defense ends ${new Date(planet.event.endTime).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}`;
+ } else if(target>0){pct=Math.max(0,Math.min(100,100*prog/target));sub=`${fmtN(prog)} / ${fmtN(target)} (${pct<10?pct.toFixed(2):pct.toFixed(1)}%)`}
+ return {label,done,pct,sub};
+}
+function majorHTML(compact){
+ if(!ORD||!ORD.assignments||!ORD.assignments.length)
+  return `<p class="note">${ordState==='loading'?'Loading live Major Order…':ordState==='error'?'⚠ Live order failed to load — tap Refresh below to retry.':'No active Major Order returned by the API.'}</p>`;
+ return ORD.assignments.map(a=>{
+  const tasks=(a.tasks||[]).map((t,i)=>{const x=taskInfo(a,i);
+   return `<div class="task"><b>Option ${i+1}: ${esc(x.label)}</b> ${x.done?'<span class="done">✓ DONE</span>':''}
+   ${x.pct!=null?`<div class="bar blue"><i style="width:${x.pct}%"></i></div>`:''}
+   ${x.sub?`<div class="why">${esc(x.sub)}</div>`:''}</div>`}).join('');
+  return `<div><span class="ends" data-exp="${esc(a.expiration||'')}">${countdown(a.expiration)}</span>
+  <h2 style="text-transform:uppercase;letter-spacing:1.5px;margin:10px 0 4px">◎ ${esc(loc(a.title)||'Major Order')}</h2>
+  ${compact?'':`<p>${esc(loc(a.briefing)||loc(a.description))}</p>`}
+  ${tasks}
+  <div class="stat"><span>Reward</span><b style="color:var(--gold)">${esc(rewardText(a))}</b></div></div>`}).join('<div class="hazard"></div>');
+}
+function updateOrdersPin(){
+ const pin=document.getElementById('ordersPin');if(!pin)return;
+ pin.style.display=(S.view==='home')?'block':'none';
+ const b=document.getElementById('ordPinBody');if(!b)return;
+ const has=ORD&&ORD.assignments&&ORD.assignments.length;
+ const when=ORD&&ORD.fetchedAt?new Date(ORD.fetchedAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'';
+ if(has){const a=ORD.assignments[0];
+  const obj=(a.tasks||[]).map((t,i)=>{const x=taskInfo(a,i);return x.label+(x.done?' ✓':(x.sub&&/\//.test(x.sub)?' — '+x.sub:''))}).join('  •  ');
+  b.innerHTML=`<h2>${esc(loc(a.title)||'Major Order')}</h2>
+  <span class="ends">${countdown(a.expiration)}</span>
+  <span style="color:var(--gold);font-weight:800"> ${esc(rewardText(a))}</span>
+  <div class="why">${esc(obj)}</div>
+  <div class="why">${ordState==='live'?'● Live':'◐ Cached'}${when?' • updated '+when:''}${ordState==='error'?' • ⚠ refresh failed'+(ordError?' ('+esc(ordError)+')':''):''}</div>`;
+ }else if(ordState==='error'){
+  b.innerHTML=`<h2>Major Order</h2><div class="why" style="color:#ff9d5c">⚠ Couldn't load live order${ordError?' — '+esc(ordError):''}. Tap ↻ Refresh to retry.</div>`;
+ }else{
+  b.innerHTML=`<h2>Major Order</h2><div class="why">Loading live order…</div>`;
+ }
+}
+function ordersCard(){
+ const pp=personal.target?Math.min(100,100*personal.progress/personal.target):0;
+ const has=ORD&&ORD.assignments&&ORD.assignments.length;
+ const when=ORD&&ORD.fetchedAt?new Date(ORD.fetchedAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'';
+ const head=has?`<h2>${esc(loc(ORD.assignments[0].title)||'Major Order')}</h2>
+ <span class="ends" data-exp="${esc(ORD.assignments[0].expiration||'')}">${countdown(ORD.assignments[0].expiration)}</span>
+ <span style="color:var(--gold);font-weight:800"> ${esc(rewardText(ORD.assignments[0]))}</span>
+ <div class="why">${ordState==='live'?'● Live':'◐ Cached'}${when?' • updated '+when:''}${ordState==='loading'?' • refreshing…':''}</div>`
+ :ordState==='error'?`<h2>Major Order</h2><div class="why" style="color:#ff9d5c">⚠ Couldn't load live order${ordError?' ('+esc(ordError)+')':''}. Check connection, then retry.</div>`
+ :`<h2>Major Order</h2><div class="why">Loading live order…</div>`;
+ return `<div class="ordercard">
+ <span class="live">◎ Orders — Major Order</span>
+ ${head}
+ <div style="margin-top:12px"><span class="manual">Personal Order — manual tracker</span>
+ <div><b>${esc(personal.text)}</b> — ${personal.progress}/${personal.target} (${pp.toFixed(0)}%)</div>
+ <div class="bar"><i style="width:${pp}%"></i></div></div>
+ <div class="ordbtns">
+ <button class="btn" onclick="go('orders')">View orders ›</button>
+ <button class="btn dark refresh" aria-label="Refresh Major Order" title="Refresh" onclick="fetchOrders(true)">↻</button></div></div>`;
+}
+function vOrders(){
+ const pp=personal.target?Math.min(100,100*personal.progress/personal.target):0;
+ const when=ORD&&ORD.fetchedAt?new Date(ORD.fetchedAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'';
+ $('#app').innerHTML=`<div class="band">◎ Orders</div>
+ <div class="ordercard" style="cursor:default"><span class="live">${ordState==='live'?'● Live from community war API':ordState==='loading'?'◐ Loading live Major Order…':ordState==='error'?'⚠ Live fetch failed — '+(ORD?'showing cached copy':'no cached copy yet'):'◐ Showing cached copy'}${when?' • updated '+when:''}</span>
+ ${ordState==='error'?`<p class="note" style="color:#ff9d5c">Couldn't reach api.helldivers2.dev${ordError?' ('+esc(ordError)+')':''}. Tap Refresh to retry.</p>`:''}
+ ${majorHTML(false)}
+ <button class="btn compact" onclick="fetchOrders(true)">↻ Refresh Major Order</button>
+ <p class="note">Live data: api.helldivers2.dev (community API, unofficial). Planet % is liberation progress.</p></div>
+ <div class="ordercard" style="cursor:default"><span class="manual">Personal Order — manual tracker</span>
+ <h2>◷ Personal Order</h2>
+ <p class="note">Personal Orders are account-specific and aren't in the public API, so track yours here. Progress resets each day.</p>
+ <label class="note">Objective</label>
+ <input type="text" id="poText" value="${esc(personal.text)}" onchange="personal.text=this.value;savePersonal()">
+ <label class="note">Target</label>
+ <input type="number" id="poTarget" min="1" value="${personal.target}" onchange="personal.target=Math.max(1,+this.value||1);savePersonal();render()">
+ <div class="stepper"><button onclick="poStep(-1)">−</button><div>${personal.progress} / ${personal.target}</div><button onclick="poStep(1)">+</button></div>
+ <div class="bar"><i style="width:${pp}%"></i></div>
+ <div class="why">${personal.progress} (${pp.toFixed(1)}%)${personal.progress>=personal.target?' — ✓ COMPLETE':''}</div>
+ <button class="btn dark" onclick="personal.progress=0;savePersonal();render()">Reset progress</button></div>`;
+}
+function poStep(d){personal.progress=Math.max(0,Math.min(personal.target,personal.progress+d));personal.date=todayStr();savePersonal();render()}
+let ordWatchdog=null;
+function fetchOrders(manual){
+ if(manual)ordTried=false;
+ ordState=ORD?'cached':'loading'; if(S.view==='orders'||S.view==='home')render();
+ clearTimeout(ordWatchdog);
+ // Watchdog: if native bridge never calls back, fall back to WebView
+ // fetch, then surface an error instead of loading forever.
+ ordWatchdog=setTimeout(()=>{if(ordState!=='live')fetchOrdersWeb()},3500);
+ if(window.Android&&Android.fetchOrders){try{Android.fetchOrders();return}catch(e){}}
+ fetchOrdersWeb();
+}
+function fetchOrdersWeb(){
+ const H={'X-Super-Client':'HelldiverLoadouts-Android','X-Super-Contact':'github.com/Flamehead130/helldiver-loadouts'};
+ fetch('https://api.helldivers2.dev/api/v1/assignments',{headers:H})
+  .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+  .then(async as=>{
+   if(!Array.isArray(as)||!as.length)throw new Error('no assignments returned');
+   const idx=[...new Set(as.flatMap(a=>(a.tasks||[]).flatMap(t=>(t.valueTypes||[]).map((vt,j)=>vt===12?t.values[j]:null).filter(x=>x!=null))))];
+   const planets=await Promise.all(idx.map(i=>fetch('https://api.helldivers2.dev/api/v1/planets/'+i,{headers:H}).then(r=>r.ok?r.json():null).catch(()=>null)));
+   window.onOrders(JSON.stringify({assignments:as,planets:planets.filter(Boolean),fetchedAt:Date.now()}));
+  }).catch(e=>{ordState='error';ordError=String(e&&e.message||e);if(S.view==='orders'||S.view==='home')render()});
+}
+window.onOrders=function(json){
+ try{const d=JSON.parse(json);
+  if(d&&d.assignments&&d.assignments.length){
+   clearTimeout(ordWatchdog);
+   ORD=d;ordError=d.error||'';ordState=d.error?'error':(d.stale?'cached':'live');
+   if(!d.error)localStorage.ordersCache=JSON.stringify(d);
+  }else{
+   // Empty/error payload: never cache-poison, never silently vanish.
+   if(!ordTried){ordTried=true;fetchOrdersWeb();return}
+   ordState='error';ordError=(d&&d.error)||'empty response';
+  }
+  if(S.view==='orders'||S.view==='home')render();
+ }catch(e){ordState='error';ordError='bad response';if(S.view==='orders'||S.view==='home')render()}
+};
+setInterval(()=>{document.querySelectorAll('[data-exp]').forEach(el=>el.textContent=countdown(el.dataset.exp))},30000);
+
+function vSearch(){
+ const q=S.q.toLowerCase();
+ const items=D.items.filter(i=>i.name.toLowerCase().includes(q)).sort((a,b)=>score(b)-score(a));
+ const strats=D.strats.filter(s=>s.name.toLowerCase().includes(q));
+ $('#app').innerHTML=`<div class="band">Search everything</div>
+ <input type="search" placeholder="Weapon, armor, stratagem…" value="${esc(S.q)}" oninput="S.q=this.value;vSearchResults()">
+ <div id="sres"></div>`;vSearchResults();
+ const inp=$('input[type=search]');inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);
+}
+function vSearchResults(){
+ const q=S.q.toLowerCase();if(!q){$('#sres').innerHTML='<p class="note">Type to search 224 weapons/armor and 103 stratagems.</p>';return}
+ const items=D.items.filter(i=>i.name.toLowerCase().includes(q)).sort((a,b)=>score(b)-score(a));
+ const strats=D.strats.filter(s=>s.name.toLowerCase().includes(q));
+ $('#sres').innerHTML=items.map((it,i)=>itemRow(it,i+1)).join('')+strats.map(stratRow).join('')||'<p class="note">No matches.</p>';
+}
+function vFavs(){
+ const items=[...favs].map(byName).filter(x=>x&&x.scores);
+ const strats=[...favs].map(byName).filter(x=>x&&x.code);
+ const rec=recent.map(byName).filter(Boolean);
+ $('#app').innerHTML=`<div class="band">★ Favorites</div>
+ ${items.map((it,i)=>itemRow(it,i+1)).join('')}${strats.map(stratRow).join('')||''}
+ ${!items.length&&!strats.length?'<p class="note">Nothing saved yet — tap ☆ on any detail page.</p>':''}
+ <div class="band">Recently viewed</div>
+ ${rec.map(x=>x.scores?itemRow(x,''):stratRow(x)).join('')||'<p class="note">Nothing yet.</p>'}`;
+}
+function vSettings(){
+ const url=(window.Android&&Android.getUpdateUrl)?Android.getUpdateUrl():'';
+ $('#app').innerHTML=`<div class="band">Settings &amp; updates</div>
+ <div class="stat"><span>Version</span><b>${appVersion()}</b></div>
+ <div class="stat"><span>Data patch</span><b>${D.patch}</b></div>
+ <button class="btn updBtn" onclick="checkUpdates(true)">${window._updAvailable?'⬇ Update now to v'+esc(window._updAvailable):'⟳ Check for updates'}</button>
+ <p class="note" id="updStatus">${esc(window._updStatus||'Auto-checks on launch. One tap checks, downloads and opens the installer.')}</p>
+ <p class="note">The app checks for a newer version on launch, like the ARW train app. Updates are hosted as a small version file + APK on a free static host — no server of yours needed. Paste the update address below once it's set up:</p>
+ <input type="search" id="updUrl" placeholder="https://…/version.json" value="${esc(url)}">
+ <button class="btn dark" onclick="saveUpdateUrl()">Save update address</button>
+ <div class="band">Major Order alerts</div>
+ <p class="note">Get a notification when a new Major Order drops, and again when one is ending soon (under 2 hours left). Checks about every 2 hours in the background — no server, minimal battery. Tap a notification to open Orders.</p>
+ <button class="btn" id="notifyBtn" onclick="toggleNotify()">${notifyOn()?'🔔 Alerts ON — tap to turn off':'🔕 Alerts OFF — tap to turn on'}</button>
+ <button class="btn dark" onclick="testNotify()">Send test notification</button>
+ <div class="band">Share the app</div>
+ <button class="btn" onclick="shareViaText()">💬 Share via text</button>
+ <button class="btn dark" onclick="shareApp()">⇪ Share this app</button>
+ <p class="note">Unofficial fan companion. Not affiliated with Arrowhead or Sony. Rankings are community consensus.</p>`;
+}
+function notifyOn(){return (window.Android&&Android.getNotifyEnabled)?Android.getNotifyEnabled():true}
+function toggleNotify(){const on=!notifyOn();if(window.Android&&Android.setNotifyEnabled)Android.setNotifyEnabled(on);render()}
+function testNotify(){if(window.Android&&Android.testNotification)Android.testNotification();else alert('Order alerts need the native app; on iPhone the PWA shows live orders when opened.')}
+function saveUpdateUrl(){const u=$('#updUrl').value.trim();if(window.Android&&Android.setUpdateUrl)Android.setUpdateUrl(u);alert('Saved')}
+function appVersion(){return (window.Android&&Android.getVersion)?Android.getVersion():'2.8'}
+function updateBar(){return `<div class="updbar"><div class="grow"><b>Helldiver Loadouts v${appVersion()}</b><div id="updStatus">${esc(window._updStatus||'Updates check automatically on launch.')}</div></div><button class="updBtn" onclick="checkUpdates(true)">${window._updAvailable?'⬇ Update now':'⟳ Update'}</button></div>`}
+window.onUpdateStatus=function(msg){window._updStatus=msg;document.querySelectorAll('#updStatus').forEach(el=>el.textContent=msg)};
+window.onUpdateAvailable=function(v){window._updAvailable=v;document.querySelectorAll('.updBtn').forEach(el=>el.textContent='⬇ Update now'+(el.classList.contains('btn')?' to v'+v:''))};
+function checkUpdates(manual){if(manual)window.onUpdateStatus(window._updAvailable?'Downloading update v'+window._updAvailable+'…':'Checking GitHub for updates…');if(window.Android&&Android.checkUpdate)Android.checkUpdate(!!manual);else if(manual)alert('PWA updates automatically when reopened online.')}
+render();
+fetchOrders(false);
+setTimeout(()=>checkUpdates(false),1200);
+</script><script>
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+(function(){const ios=/iPad|iPhone|iPod/.test(navigator.userAgent),standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+if(ios&&!standalone&&!localStorage.iosInstallDismissed){const d=document.createElement('div');d.id='iosInstall';
+d.innerHTML='<button>Got it</button><b>Install on iPhone:</b> tap Share, then <b>Add to Home Screen</b>.';
+d.querySelector('button').onclick=()=>{localStorage.iosInstallDismissed=1;d.remove()};document.body.appendChild(d)}})();
+</script></body></html>
