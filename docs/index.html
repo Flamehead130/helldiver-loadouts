@@ -768,12 +768,43 @@ function appVersion(){return (window.Android&&Android.getVersion)?Android.getVer
 function updateBar(){return `<div class="updbar"><div class="grow"><b>Helldiver Loadouts v${appVersion()}</b><div id="updStatus">${esc(window._updStatus||'Updates check automatically on launch.')}</div></div><button class="updBtn" onclick="checkUpdates(true)">${window._updAvailable?'⬇ Update now':'⟳ Update'}</button></div>`}
 window.onUpdateStatus=function(msg){window._updStatus=msg;document.querySelectorAll('#updStatus').forEach(el=>el.textContent=msg)};
 window.onUpdateAvailable=function(v){window._updAvailable=v||null;document.querySelectorAll('.updBtn').forEach(el=>el.textContent=v?'⬇ Update now'+(el.classList.contains('btn')?' to v'+v:''):'⟳ Update')};
-function checkUpdates(manual){if(manual)window.onUpdateStatus('Checking for the latest update…');if(window.Android&&Android.checkUpdate)Android.checkUpdate(!!manual);else if(manual)alert('PWA updates automatically when reopened online.')}
+function checkUpdates(manual){if(manual)window.onUpdateStatus('Checking for the latest update…');if(window.Android&&Android.checkUpdate)Android.checkUpdate(!!manual);else if(window._pwaCheckUpdate)window._pwaCheckUpdate(manual)}
 render();
 fetchOrders(false);
 setTimeout(()=>checkUpdates(false),1200);
 </script><script>
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){
+ // Always-update: never trust a cached sw.js, check on every reopen,
+ // and reload once when a new worker takes control.
+ const hadController=!!navigator.serviceWorker.controller;
+ let reloading=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(!hadController||reloading)return; // first install: no reload needed
+  reloading=true;location.reload();
+ });
+ addEventListener('load',async()=>{
+  try{
+   const reg=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});
+   const promote=()=>{if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'})};
+   reg.addEventListener('updatefound',()=>{
+    const sw=reg.installing;if(!sw)return;
+    sw.addEventListener('statechange',()=>{if(sw.state==='installed'&&navigator.serviceWorker.controller)promote()});
+   });
+   promote();
+   window._pwaCheckUpdate=async(manual)=>{
+    try{
+     await reg.update();promote();
+     if(manual&&window.onUpdateStatus)window.onUpdateStatus(reg.waiting||reg.installing?'New version found — reloading…':'You are on the latest version.');
+    }catch(e){if(manual&&window.onUpdateStatus)window.onUpdateStatus('Update check failed — check connection and retry.')}
+   };
+   reg.update().catch(()=>{});
+   // iOS keeps PWAs alive in the background: re-check whenever it resurfaces.
+   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().then(promote).catch(()=>{})});
+   addEventListener('pageshow',()=>reg.update().then(promote).catch(()=>{}));
+   addEventListener('focus',()=>reg.update().then(promote).catch(()=>{}));
+  }catch(e){}
+ });
+}
 (function(){const ios=/iPad|iPhone|iPod/.test(navigator.userAgent),standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
 if(ios&&!standalone&&!localStorage.iosInstallDismissed){const d=document.createElement('div');d.id='iosInstall';
 d.innerHTML='<button>Got it</button><b>Install on iPhone:</b> tap Share, then <b>Add to Home Screen</b>.';
