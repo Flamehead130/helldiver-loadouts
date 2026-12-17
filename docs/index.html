@@ -233,7 +233,19 @@ main{padding-bottom:20px}
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>header{padding-top:calc(7px + env(safe-area-inset-top))}main{padding-left:calc(10px + env(safe-area-inset-left));padding-right:calc(10px + env(safe-area-inset-right))}
 #iosInstall{position:fixed;left:10px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:60;background:#111;border:2px solid #f5d90a;padding:12px;color:#e8e6df;font:600 14px Arial}
-#iosInstall button{float:right;background:#f5d90a;border:0;padding:8px 12px;font-weight:900}</style></head><body>
+#iosInstall button{float:right;background:#f5d90a;border:0;padding:8px 12px;font-weight:900}
+/* v3.3 warbond detail + compare */
+.wbrow{cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.wbrow:active{border-left-color:var(--gold)}
+.wbcmp{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.wbcmp label{color:var(--mut);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.wbcmp select{width:100%;min-height:48px;background:#000;color:var(--gold);border:1px solid var(--gold2);font:inherit;font-weight:800;font-size:14px;padding:8px;margin-top:4px}
+.wbtable{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+.wbtable th,.wbtable td{border:1px solid #23272f;padding:8px;text-align:left;overflow-wrap:anywhere}
+.wbtable th{background:#000;color:var(--gold);text-transform:uppercase;letter-spacing:.6px;font-size:12px}
+.wbtable td.win{color:var(--gold);font-weight:900;background:#1c1a0d}
+.wbverdict{color:var(--gold);font-weight:800;line-height:1.45;margin:8px 0}
+</style></head><body>
 <header><button id="backBtn" onclick="goBack()" aria-label="Back">← Back</button><div class="skull">☠</div><h1>Helldiver Loadouts<small>Weaponry • Armor • Teams</small></h1>
 <button class="iconbtn" onclick="go('search')" aria-label="Search">⌕</button>
 <button class="iconbtn" onclick="shareApp()" aria-label="Share">⇪</button></header>
@@ -252,7 +264,7 @@ main{padding-bottom:20px}
 const D=window.DATA, $=s=>document.querySelector(s);
 const safeParse=(v,f)=>{try{const x=JSON.parse(v);return x==null?f:x}catch(e){return f}};
 const FACS={T:'Terminids',A:'Automatons',I:'Illuminate'};
-let S={view:'home',fac:localStorage.fac||'T',slot:'Primary',cat:'All',acat:'All',scat:'All',teamSize:4,pro:null,wbSort:'value',locks:safeParse(localStorage.locks,{}),cmpA:'',cmpB:'',q:''};
+let S={view:'home',fac:localStorage.fac||'T',slot:'Primary',cat:'All',acat:'All',scat:'All',teamSize:4,pro:null,wbSort:'value',wbA:'Democratic Detonation',wbB:'Desert Legionnaires (Dune)',locks:safeParse(localStorage.locks,{}),cmpA:'',cmpB:'',q:''};
 let ORD=safeParse(localStorage.ordersCache,null), ordState='loading', ordError='', ordTried=false;
 if(ORD&&(!ORD.assignments||!ORD.assignments.length)){ORD=null;try{delete localStorage.ordersCache}catch(e){}}
 if(ORD)ordState='cached';
@@ -789,7 +801,7 @@ function notifyOn(){return (window.Android&&Android.getNotifyEnabled)?Android.ge
 function toggleNotify(){const on=!notifyOn();if(window.Android&&Android.setNotifyEnabled)Android.setNotifyEnabled(on);render()}
 function testNotify(){if(window.Android&&Android.testNotification)Android.testNotification();else alert('Order alerts need the native app; on iPhone the PWA shows live orders when opened.')}
 function saveUpdateUrl(){const u=$('#updUrl').value.trim();if(window.Android&&Android.setUpdateUrl)Android.setUpdateUrl(u);alert('Saved')}
-function appVersion(){return (window.Android&&Android.getVersion)?Android.getVersion():'3.2'}
+function appVersion(){return (window.Android&&Android.getVersion)?Android.getVersion():'3.3'}
 function updateBar(){return `<div class="updbar"><div class="grow"><b>Helldiver Loadouts v${appVersion()}</b><div id="updStatus">${esc(window._updStatus||'Updates check automatically on launch.')}</div></div><button class="updBtn" onclick="checkUpdates(true)">${window._updAvailable?'⬇ Update now':'⟳ Update'}</button></div>`}
 window.onUpdateStatus=function(msg){window._updStatus=msg;document.querySelectorAll('#updStatus').forEach(el=>el.textContent=msg)};
 window.onUpdateAvailable=function(v){window._updAvailable=v||null;document.querySelectorAll('.updBtn').forEach(el=>el.textContent=v?'⬇ Update now'+(el.classList.contains('btn')?' to v'+v:''):'⟳ Update')};
@@ -826,7 +838,7 @@ async function fetchWarbonds(manual){
  if(S.view==='warbonds'||S.view==='settings')render();
 }
 function setWbSort(m){S.wbSort=m;render()}
-function wbRow(w,r){return `<div class="wbrow${r<=3?' top':''}">
+function wbRow(w,r){return `<button class="wbrow${r<=3?' top':''}" onclick="openWbDetail('${esc(w.name).replace(/'/g,"\\'")}')" aria-label="Details for ${esc(w.name)}">
  <div class="wbrank">${r}<small>${S.wbSort==='order'?'Buy':'Rank'}</small></div>
  <div class="wbmain"><div class="wbname">${esc(w.name)}<span class="wbtype">${esc(w.type)}</span></div>
  <div class="wbstats">
@@ -838,7 +850,70 @@ function wbRow(w,r){return `<div class="wbrow${r<=3?' top':''}">
   <div class="wbstat"><span>Purchase order</span><b>#${w.order}</b></div>
  </div>
  <div class="wbitems"><b style="color:var(--txt)">Key items:</b> ${esc(w.items)}</div>
- </div></div>`}
+ <div class="wbitems" style="color:var(--gold);font-weight:800">Tap for detail ›</div>
+ </div></button>`}
+
+function wbByName(n){return WB.warbonds.find(w=>w.name===n)||WB.warbonds[0]}
+function wbRank(w,mode){return wbSortList(WB.warbonds,mode).findIndex(x=>x.name===w.name)+1}
+function wbScBack(w){return w.sc-w.netSc}
+function wbVerdictOf(w){
+ if(w.type==='Standard')return 'Free and pays 750 SC — clear this first.';
+ if(w.order<=5)return 'Buy early — top of the purchase order.';
+ if(w.type==='Legendary')return w.score>=80?'Legendary: strong gear, poor SC value (1,500, none back).':'Legendary: poor SC value — buy late, fans first.';
+ if(w.score>=85)return 'Strong warbond — buy when its gear fits your front.';
+ if(w.score>=70)return 'Solid mid-tier — buy after the top picks.';
+ if(w.score>=55)return 'Niche — only if you want its specific gear.';
+ return 'Skip until late — weakest value in the list.'}
+function wbCompareRows(a,b){
+ const val=w=>w.value===null?Infinity:w.value;
+ const rows=[
+  ['Net SC (lower wins)',a.netSc,b.netSc,-1,wbNetText(a),wbNetText(b)],
+  ['Medals (lower wins)',a.medals,b.medals,-1,a.medals.toLocaleString(),b.medals.toLocaleString()],
+  ['Score (higher wins)',a.score,b.score,1,a.score+' / 100',b.score+' / 100'],
+  ['Value (higher wins)',val(a),val(b),1,wbValueText(a),wbValueText(b)],
+  ['Purchase order',a.order,b.order,-1,'#'+a.order,'#'+b.order]];
+ let winsA=0,winsB=0;
+ const out=rows.map(r=>{const win=r[1]===r[2]?0:((r[1]-r[2])*r[3]>0?1:2);
+  if(win===1)winsA++;else if(win===2)winsB++;
+  return {label:r[0],a:r[4],b:r[5],win}});
+ const verdict=winsA===winsB?'Even match — pick by the gear you want.'
+  :'Winner: '+(winsA>winsB?a.name:b.name)+' ('+Math.max(winsA,winsB)+' of 5 rows). '
+   +(val(a)===val(b)?'':'Better SC value: '+(val(a)>val(b)?a.name:b.name)+'.');
+ return {rows:out,winsA,winsB,verdict}}
+function openWbDetail(name){
+ const w=wbByName(name);if(!w)return;
+ const stat=(l,v)=>`<div class="wbstat"><span>${l}</span><b>${v}</b></div>`;
+ $('#sheetInner').className='inner';
+ $('#sheetInner').innerHTML=`<div class="sheethead"><div class="sheettitle"><div class="band">${esc(w.name)}</div><button class="sheetx" onclick="closeSheet()" aria-label="Close">✕</button></div></div>
+ <div style="padding:12px">
+ <div class="wbname">${esc(w.name)}<span class="wbtype">${esc(w.type)}</span></div>
+ <div class="wbstats">
+  ${stat('Cost',wbCostText(w))}${stat('SC back',wbScBack(w).toLocaleString()+' SC')}${stat('Net SC',wbNetText(w))}
+  ${stat('Medals',w.medals.toLocaleString())}${stat('Score',w.score+' / 100')}${stat('Value',wbValueText(w))}
+  ${stat('Value rank','#'+wbRank(w,'value')+' of '+WB.warbonds.length)}${stat('Performance rank','#'+wbRank(w,'performance')+' of '+WB.warbonds.length)}${stat('Purchase order','#'+w.order)}
+ </div>
+ <div class="wbitems"><b style="color:var(--txt)">Key items:</b> ${esc(w.items)}</div>
+ <p class="wbverdict">Verdict: ${esc(wbVerdictOf(w))}</p>
+ <button class="btn" onclick="wbCompareWith('${esc(w.name).replace(/'/g,"\\'")}')">Compare this warbond</button>
+ <button class="btn dark" onclick="closeSheet()">✕ Close</button>
+ </div>`;
+ $('#sheet').classList.add('open')}
+function wbCompareWith(name){S.wbA=name;closeSheet();S.view='warbonds';render();window.scrollTo(0,0)}
+function setWbCmp(side,name){if(side==='A')S.wbA=name;else S.wbB=name;render()}
+function wbCompareHtml(){
+ const a=wbByName(S.wbA||'Democratic Detonation'),b=wbByName(S.wbB||'Desert Legionnaires (Dune)');
+ const opts=sel=>wbSortList(WB.warbonds,'order').map(w=>`<option value="${esc(w.name)}"${w.name===sel.name?' selected':''}>${esc(w.name)}</option>`).join('');
+ const c=wbCompareRows(a,b);
+ return `<div class="wbcard"><h3>Compare warbonds</h3>
+ <div class="wbcmp">
+  <label>Compare A<select onchange="setWbCmp('A',this.value)" aria-label="Compare A">${opts(a)}</select></label>
+  <label>Compare B<select onchange="setWbCmp('B',this.value)" aria-label="Compare B">${opts(b)}</select></label>
+ </div>
+ <table class="wbtable"><tr><th></th><th>${esc(a.name)}</th><th>${esc(b.name)}</th></tr>
+ ${c.rows.map(r=>`<tr><td>${esc(r.label)}</td><td class="${r.win===1?'win':''}">${r.win===1?'▶ ':''}${esc(r.a)}</td><td class="${r.win===2?'win':''}">${r.win===2?'▶ ':''}${esc(r.b)}</td></tr>`).join('')}
+ </table>
+ <p class="wbverdict">${esc(c.verdict)}</p></div>`}
+
 function vWarbonds(){
  const list=wbSortList(WB.warbonds,S.wbSort);
  const ss=WB.superstore||{};
@@ -847,6 +922,7 @@ function vWarbonds(){
  <p class="note">All ${list.length} warbonds ranked. <b style="color:var(--txt)">Value</b> = performance per 100 net Super Credits — the best bang for your SC. <b style="color:var(--txt)">Performance</b> = raw power score. <b style="color:var(--txt)">Purchase Order</b> = the order to buy them in.</p>
  <div class="wbsort">${btn('value','Value')}${btn('performance','Performance')}${btn('order','Purchase Order')}</div>
  <div class="wbmeta"><span class="note">${wbSourceText()}</span><button onclick="fetchWarbonds(true)" aria-label="Refresh warbond rankings">↻ Refresh</button></div>
+ ${wbCompareHtml()}
  ${list.map((w,i)=>wbRow(w,i+1)).join('')}
  <div class="wbcard"><h3>Superstore verdict</h3>
  <div class="wbstats">
