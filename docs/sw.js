@@ -2,7 +2,7 @@
 // App shell (HTML/JS/CSS/data) is network-first so a reopened iPhone PWA
 // gets the newest deploy immediately; cache is only the offline fallback.
 // Icons/images stay cache-first (they rarely change and keep it fast offline).
-const CACHE = 'helldiver-v32';
+const CACHE = 'helldiver-v33';
 const CORE = ['./', 'index.html', 'data.js', 'manifest.webmanifest',
   'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
 // Files that must never be served stale when online.

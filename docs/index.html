@@ -36,8 +36,8 @@ main{padding:10px;max-width:900px;margin:auto}
 .chip{flex:none;background:#000;border:1px solid var(--line);color:var(--txt);padding:10px 12px;min-height:44px;font:inherit;font-weight:700;letter-spacing:.6px;text-transform:uppercase;font-size:13px}
 .chip.on{background:linear-gradient(90deg,var(--gold2),var(--gold));color:#fff;border-color:var(--gold)}
 input[type=search],select{width:100%;background:#000;color:var(--txt);border:1px solid var(--line);padding:13px;font:inherit;font-size:16px;margin:6px 0 10px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#0a0b0df2;border-top:2px solid var(--gold);display:grid;grid-template-columns:repeat(5,1fr)}
-nav{padding-bottom:env(safe-area-inset-bottom)}nav button{background:none;border:0;color:var(--mut);font:inherit;font-size:10px;font-weight:700;letter-spacing:.4px;padding:6px 0 7px;min-height:56px;text-transform:uppercase;min-width:0;overflow:hidden}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#0a0b0df2;border-top:2px solid var(--gold);display:grid;grid-template-columns:repeat(6,1fr)}
+nav{padding-bottom:env(safe-area-inset-bottom)}nav button{background:none;border:0;color:var(--mut);font:inherit;font-size:9px;font-weight:700;letter-spacing:.2px;padding:6px 0 7px;min-height:56px;text-transform:uppercase;min-width:0;overflow:hidden}
 nav button b{display:block;font-size:17px;line-height:1.1;color:var(--txt)}
 nav button.on{color:var(--gold);background:linear-gradient(#26200a,#0a0b0d);box-shadow:inset 0 3px 0 var(--gold)}
 .detail img.big{width:100%;max-height:240px;object-fit:contain;background:#000;border:1px solid var(--line);padding:10px}
@@ -161,7 +161,7 @@ nav button{font-size:9px;letter-spacing:.2px;padding-left:1px;padding-right:1px}
 .ordbtns{display:flex;gap:8px;margin-top:8px}
 .ordbtns .btn{flex:1;margin:0;min-height:44px;height:44px;padding:0 12px;font-size:13px;letter-spacing:.8px;white-space:nowrap}
 .ordbtns .btn.refresh{flex:0 0 48px;width:48px;padding:0;font-size:19px;letter-spacing:0}
-/* v3.1 streamlined pro carousel */
+/* v3.2 warbond ranking (v3.1 streamlined pro carousel) */
 .prorow{display:flex;align-items:center;gap:6px;margin:2px 0 6px;min-height:36px}
 .probio1{flex:1;min-width:0;color:var(--mut);font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .probio1 b{color:var(--gold)}
@@ -204,6 +204,29 @@ main{padding-bottom:20px}
 .carpick .tick{color:var(--gold);font-size:18px;flex:none;width:22px;text-align:center}
 .carpick.cur{background:linear-gradient(90deg,#2a2408,#17150c);color:var(--gold);box-shadow:inset 4px 0 0 var(--gold)}
 .carpick:active{background:#1c1a0c}
+
+/* v3.2 warbond ranking */
+.wbsort{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.wbmeta{display:flex;align-items:center;gap:8px;margin:6px 0 10px}
+.wbmeta .note{flex:1;min-width:0}
+.wbmeta button{flex:none;background:#000;color:var(--gold);border:1px solid var(--gold2);min-height:44px;padding:8px 12px;font:inherit;font-weight:800;letter-spacing:.6px;text-transform:uppercase;font-size:12px}
+.wbrow{display:flex;gap:10px;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--gold2);padding:11px 10px;margin:8px 0}
+.wbrow.top{border-left-color:var(--gold);background:linear-gradient(135deg,#1c1a0d,#0e1013 65%)}
+.wbrank{flex:none;width:34px;text-align:center;font-size:21px;font-weight:900;color:var(--gold);line-height:1.1}
+.wbrank small{display:block;font-size:9px;color:var(--mut);letter-spacing:1px;text-transform:uppercase;font-weight:700}
+.wbmain{flex:1;min-width:0}
+.wbname{font-weight:800;font-size:16px;line-height:1.15;overflow-wrap:anywhere}
+.wbtype{display:inline-block;background:#000;border:1px solid var(--gold2);color:var(--gold);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.wbstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.wbstat{background:#000;border:1px solid #23272f;padding:6px 7px;min-width:0}
+.wbstat span{display:block;color:var(--mut);font-size:9px;letter-spacing:1px;text-transform:uppercase;font-weight:700}
+.wbstat b{display:block;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.wbstat b.gold{color:var(--gold)}
+.wbitems{color:var(--mut);font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.wbcard{background:linear-gradient(135deg,#1c1a0d,#0a0b0d 65%);border:1px solid #3a3413;border-left:5px solid var(--gold);padding:12px;margin:12px 0}
+.wbcard h3{margin:0 0 8px;text-transform:uppercase;letter-spacing:1.2px;font-size:16px;color:var(--gold)}
+.wbcard p{margin:8px 0 0;line-height:1.5;font-size:14px}
+@media(max-width:380px){.wbstats{grid-template-columns:repeat(2,minmax(0,1fr))}.wbrank{width:28px;font-size:18px}.wbname{font-size:15px}}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07080a">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Helldiver">
@@ -229,7 +252,7 @@ main{padding-bottom:20px}
 const D=window.DATA, $=s=>document.querySelector(s);
 const safeParse=(v,f)=>{try{const x=JSON.parse(v);return x==null?f:x}catch(e){return f}};
 const FACS={T:'Terminids',A:'Automatons',I:'Illuminate'};
-let S={view:'home',fac:localStorage.fac||'T',slot:'Primary',cat:'All',acat:'All',scat:'All',teamSize:4,pro:null,locks:safeParse(localStorage.locks,{}),cmpA:'',cmpB:'',q:''};
+let S={view:'home',fac:localStorage.fac||'T',slot:'Primary',cat:'All',acat:'All',scat:'All',teamSize:4,pro:null,wbSort:'value',locks:safeParse(localStorage.locks,{}),cmpA:'',cmpB:'',q:''};
 let ORD=safeParse(localStorage.ordersCache,null), ordState='loading', ordError='', ordTried=false;
 if(ORD&&(!ORD.assignments||!ORD.assignments.length)){ORD=null;try{delete localStorage.ordersCache}catch(e){}}
 if(ORD)ordState='cached';
@@ -310,9 +333,9 @@ function goBack(){const prev=navStack.pop();
  if(prev.detail){(prev.strat?stratDetail:detail)(prev.detail)}else{render()}
  scrollTo(0,0)}
 function render(){window._detailOpen=false;updateBack();updateOrdersPin();
- const nav=[['home','⌂','Home'],['weapons','⚔','Weapons'],['armor','⛨','Armor'],['team','👥','Team'],['strats','⬇','Strats']];
+ const nav=[['home','⌂','Home'],['weapons','⚔','Weapons'],['armor','⛨','Armor'],['team','👥','Team'],['strats','⬇','Strats'],['warbonds','◆','Warbonds']];
  $('#nav').innerHTML=nav.map(n=>`<button class="${S.view===n[0]?'on':''}" onclick="go('${n[0]}')"><b>${n[1]}</b>${n[2]}</button>`).join('');
- ({home:vHome,weapons:vWeapons,armor:vArmor,team:vTeam,strats:vStrats,compare:vCompare,orders:vOrders,search:vSearch,favs:vFavs,settings:vSettings}[S.view]||vHome)();
+ ({home:vHome,weapons:vWeapons,armor:vArmor,team:vTeam,strats:vStrats,warbonds:vWarbonds,compare:vCompare,orders:vOrders,search:vSearch,favs:vFavs,settings:vSettings}[S.view]||vHome)();
 }
 function vHome(){
  const p=ranked('weapon','Primary')[0],sec=ranked('weapon','Secondary')[0],th=ranked('weapon','Throwable')[0],ar=ranked('armor')[0];
@@ -330,6 +353,7 @@ function vHome(){
  <button class="card" onclick="go('strats')"><b>Stratagems</b><span>Codes, cooldowns, ratings</span></button>
  <button class="card" onclick="go('orders')"><b>Orders</b><span>Live Major Order + your Personal Order</span></button>
  <button class="card" onclick="go('compare')"><b>Compare A / B</b><span>Side-by-side stats</span></button>
+ <button class="card" onclick="go('warbonds')"><b>◆ Warbond Ranking</b><span>${WB.warbonds.length} warbonds by value, power or buy order</span></button>
  <button class="card" onclick="go('favs')"><b>★ Favorites</b><span>${favs.size} saved • recent picks</span></button></div>
  <div class="band">Top primary right now</div>${itemRow(p,1)}
  <p class="note">Patch ${D.patch} data. Tiers are community-consensus rankings, not official Arrowhead numbers. Works fully offline.</p>
@@ -746,6 +770,7 @@ function vSettings(){
  $('#app').innerHTML=`<div class="band">Settings &amp; updates</div>
  <div class="stat"><span>Version</span><b>${appVersion()}</b></div>
  <div class="stat"><span>Data patch</span><b>${D.patch}</b></div>
+ <div class="stat"><span>Warbond data</span><b>${esc(WB.updated||'—')} (${wbSource})</b></div>
  <button class="btn updBtn" onclick="checkUpdates(true)">${window._updAvailable?'⬇ Update now to v'+esc(window._updAvailable):'⟳ Check for updates'}</button>
  <p class="note" id="updStatus">${esc(window._updStatus||'Auto-checks on launch. One tap checks, downloads and opens the installer.')}</p>
  <p class="note">The app checks for a newer version on launch, like the ARW train app. Updates are hosted as a small version file + APK on a free static host — no server of yours needed. Paste the update address below once it's set up:</p>
@@ -764,13 +789,79 @@ function notifyOn(){return (window.Android&&Android.getNotifyEnabled)?Android.ge
 function toggleNotify(){const on=!notifyOn();if(window.Android&&Android.setNotifyEnabled)Android.setNotifyEnabled(on);render()}
 function testNotify(){if(window.Android&&Android.testNotification)Android.testNotification();else alert('Order alerts need the native app; on iPhone the PWA shows live orders when opened.')}
 function saveUpdateUrl(){const u=$('#updUrl').value.trim();if(window.Android&&Android.setUpdateUrl)Android.setUpdateUrl(u);alert('Saved')}
-function appVersion(){return (window.Android&&Android.getVersion)?Android.getVersion():'3.1'}
+function appVersion(){return (window.Android&&Android.getVersion)?Android.getVersion():'3.2'}
 function updateBar(){return `<div class="updbar"><div class="grow"><b>Helldiver Loadouts v${appVersion()}</b><div id="updStatus">${esc(window._updStatus||'Updates check automatically on launch.')}</div></div><button class="updBtn" onclick="checkUpdates(true)">${window._updAvailable?'⬇ Update now':'⟳ Update'}</button></div>`}
 window.onUpdateStatus=function(msg){window._updStatus=msg;document.querySelectorAll('#updStatus').forEach(el=>el.textContent=msg)};
 window.onUpdateAvailable=function(v){window._updAvailable=v||null;document.querySelectorAll('.updBtn').forEach(el=>el.textContent=v?'⬇ Update now'+(el.classList.contains('btn')?' to v'+v:''):'⟳ Update')};
 function checkUpdates(manual){if(manual)window.onUpdateStatus('Checking for the latest update…');if(window.Android&&Android.checkUpdate)Android.checkUpdate(!!manual);else if(window._pwaCheckUpdate)window._pwaCheckUpdate(manual)}
+
+/* ===== Warbond Ranking (v3.2) ===== */
+// WB-LOGIC-START (pure helpers, node-tested)
+function wbValid(d){return !!d&&Array.isArray(d.warbonds)&&d.warbonds.length>0&&d.warbonds.every(w=>w&&typeof w.name==='string'&&w.name&&typeof w.type==='string'&&isFinite(w.sc)&&isFinite(w.netSc)&&isFinite(w.medals)&&isFinite(w.score)&&(w.value===null||isFinite(w.value))&&typeof w.items==='string'&&isFinite(w.order))}
+function wbSortList(list,mode){const val=w=>w.value===null?Infinity:w.value;const a=[...list];
+ if(mode==='order')a.sort((x,y)=>x.order-y.order||y.score-x.score);
+ else if(mode==='performance')a.sort((x,y)=>y.score-x.score||val(y)-val(x)||x.order-y.order);
+ else a.sort((x,y)=>val(y)-val(x)||y.score-x.score||x.order-y.order);
+ return a}
+function wbCostText(w){return w.sc===0?'FREE':w.sc.toLocaleString()+' SC'}
+function wbNetText(w){return w.netSc<0?'Pays '+Math.abs(w.netSc).toLocaleString()+' SC':w.netSc.toLocaleString()+' SC'}
+function wbValueText(w){return w.value===null?'FREE':Number(w.value).toFixed(1)}
+// WB-LOGIC-END
+const WB_URL='https://raw.githubusercontent.com/Flamehead130/helldiver-loadouts/main/warbonds.json';
+let WB=window.WARBONDS, wbSource='built-in', wbRefreshing=false;
+try{const cached=safeParse(localStorage.warbondsCache,null);if(wbValid(cached)){WB=cached;wbSource='cached'}}catch(e){}
+function wbSourceText(){return 'Data updated '+esc(WB.updated||'—')+' • '+wbSource+(wbRefreshing?' • refreshing…':'')}
+async function fetchWarbonds(manual){
+ if(wbRefreshing)return; wbRefreshing=true;
+ if(S.view==='warbonds')render();
+ try{
+  const res=await fetch(WB_URL+'?t='+Date.now(),{cache:'no-store'});
+  if(!res.ok)throw new Error('HTTP '+res.status);
+  const d=await res.json();
+  if(!wbValid(d))throw new Error('bad warbond data');
+  WB=d; wbSource='live';
+  try{localStorage.warbondsCache=JSON.stringify(d)}catch(e){}
+ }catch(e){ if(manual)alert('Could not refresh warbond rankings — showing '+wbSource+' data.'); }
+ wbRefreshing=false;
+ if(S.view==='warbonds'||S.view==='settings')render();
+}
+function setWbSort(m){S.wbSort=m;render()}
+function wbRow(w,r){return `<div class="wbrow${r<=3?' top':''}">
+ <div class="wbrank">${r}<small>${S.wbSort==='order'?'Buy':'Rank'}</small></div>
+ <div class="wbmain"><div class="wbname">${esc(w.name)}<span class="wbtype">${esc(w.type)}</span></div>
+ <div class="wbstats">
+  <div class="wbstat"><span>Cost</span><b>${wbCostText(w)}</b></div>
+  <div class="wbstat"><span>Net SC</span><b>${wbNetText(w)}</b></div>
+  <div class="wbstat"><span>Medals</span><b>${w.medals.toLocaleString()}</b></div>
+  <div class="wbstat"><span>Performance</span><b>${w.score} / 100</b></div>
+  <div class="wbstat"><span>Value</span><b class="gold">${wbValueText(w)}</b></div>
+  <div class="wbstat"><span>Purchase order</span><b>#${w.order}</b></div>
+ </div>
+ <div class="wbitems"><b style="color:var(--txt)">Key items:</b> ${esc(w.items)}</div>
+ </div></div>`}
+function vWarbonds(){
+ const list=wbSortList(WB.warbonds,S.wbSort);
+ const ss=WB.superstore||{};
+ const btn=(m,label)=>`<button class="fbtn${S.wbSort===m?' on':''}" onclick="setWbSort('${m}')" aria-pressed="${S.wbSort===m}">${label}</button>`;
+ $('#app').innerHTML=`<div class="band">Warbond Ranking</div>
+ <p class="note">All ${list.length} warbonds ranked. <b style="color:var(--txt)">Value</b> = performance per 100 net Super Credits — the best bang for your SC. <b style="color:var(--txt)">Performance</b> = raw power score. <b style="color:var(--txt)">Purchase Order</b> = the order to buy them in.</p>
+ <div class="wbsort">${btn('value','Value')}${btn('performance','Performance')}${btn('order','Purchase Order')}</div>
+ <div class="wbmeta"><span class="note">${wbSourceText()}</span><button onclick="fetchWarbonds(true)" aria-label="Refresh warbond rankings">↻ Refresh</button></div>
+ ${list.map((w,i)=>wbRow(w,i+1)).join('')}
+ <div class="wbcard"><h3>Superstore verdict</h3>
+ <div class="wbstats">
+  <div class="wbstat"><span>Armor set</span><b>${esc(ss.armorSetSc||'—')} SC</b></div>
+  <div class="wbstat"><span>Weapon</span><b>${esc(ss.weaponSc||'—')} SC</b></div>
+  <div class="wbstat"><span>Value score</span><b>${esc(ss.valueEarly??'—')} early / ${esc(ss.valueLate??'—')} late</b></div>
+ </div>
+ <p>${esc(ss.verdict||'')}</p></div>
+ <div class="wbcard"><h3>Cost rules</h3><p>${esc(WB.costRules||'')}</p>
+ <p class="note">${wbSourceText()}${WB.version?' • data v'+esc(WB.version):''}. Rankings refresh automatically on launch when online; offline uses the last saved copy.</p></div>`;
+}
+
 render();
 fetchOrders(false);
+fetchWarbonds(false);
 setTimeout(()=>checkUpdates(false),1200);
 </script><script>
 if('serviceWorker' in navigator){
