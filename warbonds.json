@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "updated": "2026-12-17",
  "warbonds": [
   {
@@ -318,5 +318,305 @@
   "valueLate": 60,
   "verdict": "Never better than warbonds early: 700 net SC buys a whole Premium warbond vs one armor set. Targeted meta buys only late (e.g. DBS-2 Double Freedom 400 SC). Buy Superstore after about step 10 of the purchase order."
  },
- "costRules": "Premium 1000 SC, 300 back, net 700. Legendary 1500, none back. Essential 700, 200 back, net 500. Mobilize! free, pays 750 SC."
+ "costRules": "Premium 1000 SC, 300 back, net 700. Legendary 1500, none back. Essential 700, 200 back, net 500. Mobilize! free, pays 750 SC.",
+ "items": [
+  {
+   "item": "DBS-2 Double Freedom",
+   "source": "Superstore",
+   "cost": 400,
+   "score": 79,
+   "value": 19.8,
+   "verdict": "Cheap, but low absolute power",
+   "note": "Best Superstore shotgun; late targeted buy"
+  },
+  {
+   "item": "SG-97 Sweeper",
+   "source": "Superstore",
+   "cost": 400,
+   "score": 84,
+   "value": 21.0,
+   "verdict": "Best individual Superstore buy (late)",
+   "note": "Strong shotgun, single item only"
+  },
+  {
+   "item": "P-92 Warrant",
+   "source": "Superstore",
+   "cost": 300,
+   "score": 80,
+   "value": 26.7,
+   "verdict": "Best individual Superstore buy (late)",
+   "note": "Guided pistol; good individual buy"
+  },
+  {
+   "item": "CQC-42 Machete",
+   "source": "Superstore",
+   "cost": 200,
+   "score": 63,
+   "value": 31.5,
+   "verdict": "Cheap, but low absolute power",
+   "note": "Cheap melee; low absolute power"
+  },
+  {
+   "item": "CQC-5 Combat Hatchet",
+   "source": "Superstore",
+   "cost": 200,
+   "score": 61,
+   "value": 30.5,
+   "verdict": "Cheap, but low absolute power",
+   "note": "Cheap melee; style/fun"
+  },
+  {
+   "item": "CQC-30 Stun Baton",
+   "source": "Superstore",
+   "cost": 200,
+   "score": 61,
+   "value": 30.5,
+   "verdict": "Cheap, but low absolute power",
+   "note": "Cheap melee; stun utility"
+  },
+  {
+   "item": "Superstore armor set (typical)",
+   "source": "Superstore",
+   "cost": 450,
+   "score": 80,
+   "value": 17.8,
+   "verdict": "Best individual Superstore buy (late)",
+   "note": "Typical 375-600 SC; passive usually duplicates warbond (est. score)"
+  },
+  {
+   "item": "Superstore helmet (typical)",
+   "source": "Superstore",
+   "cost": 125,
+   "score": 40,
+   "value": 32.0,
+   "verdict": "Cosmetic/typical - poor performance value",
+   "note": "Mostly cosmetic (est. score)"
+  },
+  {
+   "item": "Superstore cape (typical)",
+   "source": "Superstore",
+   "cost": 100,
+   "score": 10,
+   "value": 10.0,
+   "verdict": "Cosmetic/typical - poor performance value",
+   "note": "Cosmetic only (est. score)"
+  },
+  {
+   "item": "PLAS-1 Scorcher",
+   "source": "via Mobilize! (free, whole warbond)",
+   "cost": 0,
+   "score": 87,
+   "value": null,
+   "verdict": "Free - best possible value",
+   "note": "Free warbond; pays 750 SC"
+  },
+  {
+   "item": "SG-225 Breaker",
+   "source": "via Mobilize! (free, whole warbond)",
+   "cost": 0,
+   "score": 80,
+   "value": null,
+   "verdict": "Free - best possible value",
+   "note": "Free warbond; pays 750 SC"
+  },
+  {
+   "item": "LAS-22 Shear",
+   "source": "via Helldrivers (net 500 SC, whole warbond)",
+   "cost": 500,
+   "score": 83,
+   "value": 16.6,
+   "verdict": "Excellent - whole warbond included",
+   "note": "Cheapest paid warbond net cost"
+  },
+  {
+   "item": "PLAS-101 Purifier",
+   "source": "via Polar Patriots (net 700 SC, whole warbond)",
+   "cost": 700,
+   "score": 92,
+   "value": 13.1,
+   "verdict": "Excellent - whole warbond included",
+   "note": "Top primary; whole warbond included"
+  },
+  {
+   "item": "G-123 Thermite",
+   "source": "via Democratic Detonation (net 700 SC, whole warbond)",
+   "cost": 700,
+   "score": 91,
+   "value": 13.0,
+   "verdict": "Excellent - whole warbond included",
+   "note": "Plus Eruptor/Crossbow/Grenade Pistol included"
+  },
+  {
+   "item": "CB-9 Exploding Crossbow",
+   "source": "via Democratic Detonation (net 700 SC, whole warbond)",
+   "cost": 700,
+   "score": 91,
+   "value": 13.0,
+   "verdict": "Excellent - whole warbond included",
+   "note": "Whole warbond included"
+  },
+  {
+   "item": "R-36 Eruptor",
+   "source": "via Democratic Detonation (net 700 SC, whole warbond)",
+   "cost": 700,
+   "score": 90,
+   "value": 12.9,
+   "verdict": "Excellent - whole warbond included",
+   "note": "Whole warbond included"
+  },
+  {
+   "item": "GP-20 Ultimatum",
+   "source": "via Servants of Freedom (net 700 SC, whole warbond)",
+   "cost": 700,
+   "score": 91,
+   "value": 13.0,
+   "verdict": "Excellent - whole warbond included",
+   "note": "Plus Portable Hellbomb included"
+  },
+  {
+   "item": "JAR-5 Dominator",
+   "source": "via Steeled Veterans (net 700 SC, whole warbond)",
+   "cost": 700,
+   "score": 90,
+   "value": 12.9,
+   "verdict": "Excellent - whole warbond included",
+   "note": "Whole warbond included"
+  },
+  {
+   "item": "P-34 Breacher",
+   "source": "via Ironclad Democracy (net 700 SC, whole warbond)",
+   "cost": 700,
+   "score": 89,
+   "value": 12.7,
+   "verdict": "Excellent - whole warbond included",
+   "note": "Whole warbond included"
+  },
+  {
+   "item": "G-60 Anti-Tank Seeker",
+   "source": "via Ironclad Democracy (net 700 SC, whole warbond)",
+   "cost": 700,
+   "score": 89,
+   "value": 12.7,
+   "verdict": "Excellent - whole warbond included",
+   "note": "Whole warbond included"
+  },
+  {
+   "item": "AR-2 Coyote",
+   "source": "via Dust Devils (net 700 SC, whole warbond)",
+   "cost": 700,
+   "score": 88,
+   "value": 12.6,
+   "verdict": "Excellent - whole warbond included",
+   "note": "Whole warbond included"
+  },
+  {
+   "item": "P-4 Senator",
+   "source": "via Steeled Veterans (net 700 SC, whole warbond)",
+   "cost": 700,
+   "score": 85,
+   "value": 12.1,
+   "verdict": "Excellent - whole warbond included",
+   "note": "Whole warbond included"
+  },
+  {
+   "item": "G-23 Stun",
+   "source": "via Cutting Edge (net 700 SC, whole warbond)",
+   "cost": 700,
+   "score": 85,
+   "value": 12.1,
+   "verdict": "Excellent - whole warbond included",
+   "note": "Whole warbond included"
+  },
+  {
+   "item": "LAS-58 Talon",
+   "source": "via Borderline Justice (net 700 SC, whole warbond)",
+   "cost": 700,
+   "score": 85,
+   "value": 12.1,
+   "verdict": "Excellent - whole warbond included",
+   "note": "Whole warbond included"
+  },
+  {
+   "item": "ARC-12 Blitzer",
+   "source": "via Cutting Edge (net 700 SC, whole warbond)",
+   "cost": 700,
+   "score": 84,
+   "value": 12.0,
+   "verdict": "Excellent - whole warbond included",
+   "note": "Whole warbond included"
+  },
+  {
+   "item": "SG-451 Cookout",
+   "source": "via Freedom's Flame (net 700 SC, whole warbond)",
+   "cost": 700,
+   "score": 82,
+   "value": 11.7,
+   "verdict": "Good - whole warbond included",
+   "note": "Whole warbond included"
+  },
+  {
+   "item": "R-6 Deadeye",
+   "source": "via Borderline Justice (net 700 SC, whole warbond)",
+   "cost": 700,
+   "score": 81,
+   "value": 11.6,
+   "verdict": "Good - whole warbond included",
+   "note": "Whole warbond included"
+  },
+  {
+   "item": "P-11 Stim Pistol",
+   "source": "via Chemical Agents (net 700 SC, whole warbond)",
+   "cost": 700,
+   "score": 72,
+   "value": 10.3,
+   "verdict": "Good - whole warbond included",
+   "note": "Team heal utility; whole warbond included"
+  },
+  {
+   "item": "PS-01 Interplanetary Soldier",
+   "source": "via Desert Legionnaires (net 1500 SC, whole warbond)",
+   "cost": 1500,
+   "score": 86,
+   "value": 5.7,
+   "verdict": "Strong gear possible, poor SC value",
+   "note": "Legendary: no SC back"
+  },
+  {
+   "item": "MA5C Assault Rifle",
+   "source": "via ODST (Halo) (net 1500 SC, whole warbond)",
+   "cost": 1500,
+   "score": 79,
+   "value": 5.3,
+   "verdict": "Strong gear possible, poor SC value",
+   "note": "Legendary: no SC back"
+  },
+  {
+   "item": "StA-52 Assault Rifle",
+   "source": "via Righteous Revenants (net 1500 SC, whole warbond)",
+   "cost": 1500,
+   "score": 73,
+   "value": 4.9,
+   "verdict": "Strong gear possible, poor SC value",
+   "note": "Legendary; free if prior Killzone buy"
+  },
+  {
+   "item": "CE-96 Lasgun",
+   "source": "via Desert Legionnaires (net 1500 SC, whole warbond)",
+   "cost": 1500,
+   "score": 72,
+   "value": 4.8,
+   "verdict": "Strong gear possible, poor SC value",
+   "note": "Legendary: no SC back"
+  },
+  {
+   "item": "CQC-63 Crysknife",
+   "source": "via Desert Legionnaires (net 1500 SC, whole warbond)",
+   "cost": 1500,
+   "score": 67,
+   "value": 4.5,
+   "verdict": "Strong gear possible, poor SC value",
+   "note": "Legendary: no SC back"
+  }
+ ],
+ "itemVerdict": "Individual Superstore items win on raw value math (cheap melee/Warrant), but warbond items bring the whole warbond: e.g. Thermite via Democratic Detonation is 13.0 value for net 700 SC including Eruptor, Crossbow and Grenade Pistol, vs Double Freedom 19.8 for 400 SC alone. Buy core warbonds first; Superstore targeted buys late."
 }
