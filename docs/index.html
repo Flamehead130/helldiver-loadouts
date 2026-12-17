@@ -227,6 +227,18 @@ main{padding-bottom:20px}
 .wbcard h3{margin:0 0 8px;text-transform:uppercase;letter-spacing:1.2px;font-size:16px;color:var(--gold)}
 .wbcard p{margin:8px 0 0;line-height:1.5;font-size:14px}
 @media(max-width:380px){.wbstats{grid-template-columns:repeat(2,minmax(0,1fr))}.wbrank{width:28px;font-size:18px}.wbname{font-size:15px}}
+
+/* v3.4 title fit + item value */
+h1{white-space:normal;overflow:visible;text-overflow:clip;font-size:clamp(11px,3.4vw,16px);line-height:1.05}
+h1 small{white-space:normal;overflow:visible;text-overflow:clip;letter-spacing:.8px}
+.band{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}
+nav button{font-size:clamp(7.5px,2.25vw,9px);letter-spacing:0;white-space:nowrap;overflow:visible;padding-left:0;padding-right:0}
+.wbsort .fbtn{font-size:clamp(10px,3vw,12px);letter-spacing:0;white-space:normal;overflow:visible;line-height:1.15;padding:10px 2px;overflow-wrap:anywhere}
+.wbstat span{overflow-wrap:anywhere;line-height:1.25}
+.wbview{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.wbview .fbtn{font-size:clamp(11px,3.2vw,13px);letter-spacing:.2px;white-space:normal;overflow:visible;line-height:1.15}
+.ivrow{display:flex;gap:10px;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--gold2);padding:11px 10px;margin:8px 0}
+.ivrow.top{border-left-color:var(--gold);background:linear-gradient(135deg,#1c1a0d,#0e1013 65%)}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07080a">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Helldiver">
@@ -264,7 +276,7 @@ main{padding-bottom:20px}
 const D=window.DATA, $=s=>document.querySelector(s);
 const safeParse=(v,f)=>{try{const x=JSON.parse(v);return x==null?f:x}catch(e){return f}};
 const FACS={T:'Terminids',A:'Automatons',I:'Illuminate'};
-let S={view:'home',fac:localStorage.fac||'T',slot:'Primary',cat:'All',acat:'All',scat:'All',teamSize:4,pro:null,wbSort:'value',wbA:'Democratic Detonation',wbB:'Desert Legionnaires (Dune)',locks:safeParse(localStorage.locks,{}),cmpA:'',cmpB:'',q:''};
+let S={view:'home',fac:localStorage.fac||'T',slot:'Primary',cat:'All',acat:'All',scat:'All',teamSize:4,pro:null,wbSort:'value',wbView:'warbonds',ivSort:'value',wbA:'Democratic Detonation',wbB:'Desert Legionnaires (Dune)',locks:safeParse(localStorage.locks,{}),cmpA:'',cmpB:'',q:''};
 let ORD=safeParse(localStorage.ordersCache,null), ordState='loading', ordError='', ordTried=false;
 if(ORD&&(!ORD.assignments||!ORD.assignments.length)){ORD=null;try{delete localStorage.ordersCache}catch(e){}}
 if(ORD)ordState='cached';
@@ -801,7 +813,7 @@ function notifyOn(){return (window.Android&&Android.getNotifyEnabled)?Android.ge
 function toggleNotify(){const on=!notifyOn();if(window.Android&&Android.setNotifyEnabled)Android.setNotifyEnabled(on);render()}
 function testNotify(){if(window.Android&&Android.testNotification)Android.testNotification();else alert('Order alerts need the native app; on iPhone the PWA shows live orders when opened.')}
 function saveUpdateUrl(){const u=$('#updUrl').value.trim();if(window.Android&&Android.setUpdateUrl)Android.setUpdateUrl(u);alert('Saved')}
-function appVersion(){return (window.Android&&Android.getVersion)?Android.getVersion():'3.3'}
+function appVersion(){return (window.Android&&Android.getVersion)?Android.getVersion():'3.4'}
 function updateBar(){return `<div class="updbar"><div class="grow"><b>Helldiver Loadouts v${appVersion()}</b><div id="updStatus">${esc(window._updStatus||'Updates check automatically on launch.')}</div></div><button class="updBtn" onclick="checkUpdates(true)">${window._updAvailable?'⬇ Update now':'⟳ Update'}</button></div>`}
 window.onUpdateStatus=function(msg){window._updStatus=msg;document.querySelectorAll('#updStatus').forEach(el=>el.textContent=msg)};
 window.onUpdateAvailable=function(v){window._updAvailable=v||null;document.querySelectorAll('.updBtn').forEach(el=>el.textContent=v?'⬇ Update now'+(el.classList.contains('btn')?' to v'+v:''):'⟳ Update')};
@@ -914,13 +926,47 @@ function wbCompareHtml(){
  </table>
  <p class="wbverdict">${esc(c.verdict)}</p></div>`}
 
+function ivValid(list){return Array.isArray(list)&&list.length>0&&list.every(i=>i&&typeof i.item==='string'&&typeof i.source==='string'&&isFinite(i.cost)&&isFinite(i.score)&&(i.value===null||isFinite(i.value)))}
+function ivSortList(list,mode){const val=i=>i.value===null?Infinity:i.value;const a=[...list];
+ if(mode==='score')a.sort((x,y)=>y.score-x.score||val(y)-val(x));
+ else if(mode==='cost')a.sort((x,y)=>x.cost-y.cost||y.score-x.score);
+ else a.sort((x,y)=>val(y)-val(x)||y.score-x.score);
+ return a}
+function ivValueText(i){return i.value===null?'FREE':Number(i.value).toFixed(1)}
+function setWbView(v){S.wbView=v;render()}
+function setIvSort(m){S.ivSort=m;render()}
+function ivHtml(){
+ const items=ivValid(WB.items)?WB.items:[];
+ const list=ivSortList(items,S.ivSort||'value');
+ const btn=(m,label)=>`<button class="fbtn${(S.ivSort||'value')===m?' on':''}" onclick="setIvSort('${m}')" aria-pressed="${(S.ivSort||'value')===m}">${label}</button>`;
+ return `<p class="note">Individual items ranked. <b style="color:var(--txt)">Value</b> = performance score per 100 SC. Warbond items show the whole warbond net cost — you get everything in that warbond, not just that item.</p>
+ <div class="wbsort">${btn('value','Value')}${btn('score','Score')}${btn('cost','Cost')}</div>
+ <div class="wbmeta"><span class="note">${wbSourceText()}</span><button onclick="fetchWarbonds(true)" aria-label="Refresh item values">↻ Refresh</button></div>
+ ${list.map((i,r)=>`<div class="ivrow${r<3?' top':''}"><div class="wbrank">${r+1}<small>Rank</small></div><div class="wbmain">
+  <div class="wbname">${esc(i.item)}</div>
+  <div class="wbitems">${esc(i.source)}</div>
+  <div class="wbstats">
+   <div class="wbstat"><span>SC cost</span><b>${i.cost===0?'FREE':i.cost.toLocaleString()+' SC'}</b></div>
+   <div class="wbstat"><span>Score</span><b>${i.score} / 100</b></div>
+   <div class="wbstat"><span>Value</span><b class="gold">${ivValueText(i)}</b></div>
+  </div>
+  <div class="wbitems"><b style="color:var(--txt)">${esc(i.verdict||'')}</b>${i.note?' — '+esc(i.note):''}</div>
+ </div></div>`).join('')||'<p class="note">No item data yet — tap Refresh when online.</p>'}
+ <div class="wbcard"><h3>Item value verdict</h3><p>${esc(WB.itemVerdict||'')}</p></div>`;
+}
+
 function vWarbonds(){
  const list=wbSortList(WB.warbonds,S.wbSort);
  const ss=WB.superstore||{};
  const btn=(m,label)=>`<button class="fbtn${S.wbSort===m?' on':''}" onclick="setWbSort('${m}')" aria-pressed="${S.wbSort===m}">${label}</button>`;
+ const viewBtn=(v,label)=>`<button class="fbtn${(S.wbView||'warbonds')===v?' on':''}" onclick="setWbView('${v}')" aria-pressed="${(S.wbView||'warbonds')===v}">${label}</button>`;
+ if(S.wbView==='items'){$('#app').innerHTML=`<div class="band">Warbond Ranking</div>
+ <div class="wbview">${viewBtn('warbonds','Warbonds')}${viewBtn('items','Item Value')}</div>
+ ${ivHtml()}`;return}
  $('#app').innerHTML=`<div class="band">Warbond Ranking</div>
+ <div class="wbview">${viewBtn('warbonds','Warbonds')}${viewBtn('items','Item Value')}</div>
  <p class="note">All ${list.length} warbonds ranked. <b style="color:var(--txt)">Value</b> = performance per 100 net Super Credits — the best bang for your SC. <b style="color:var(--txt)">Performance</b> = raw power score. <b style="color:var(--txt)">Purchase Order</b> = the order to buy them in.</p>
- <div class="wbsort">${btn('value','Value')}${btn('performance','Performance')}${btn('order','Purchase Order')}</div>
+ <div class="wbsort">${btn('value','Value')}${btn('performance','Performance')}${btn('order','Order')}</div>
  <div class="wbmeta"><span class="note">${wbSourceText()}</span><button onclick="fetchWarbonds(true)" aria-label="Refresh warbond rankings">↻ Refresh</button></div>
  ${wbCompareHtml()}
  ${list.map((w,i)=>wbRow(w,i+1)).join('')}
