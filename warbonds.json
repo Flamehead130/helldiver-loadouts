@@ -1,0 +1,322 @@
+{
+ "version": 1,
+ "updated": "2026-12-17",
+ "warbonds": [
+  {
+   "name": "Mobilize!",
+   "type": "Standard",
+   "sc": 0,
+   "netSc": -750,
+   "medals": 2015,
+   "score": 90,
+   "value": null,
+   "items": "Breaker, Scorcher, Liberator Penetrator, DCS, Hellpod/Vitality boosters",
+   "order": 1
+  },
+  {
+   "name": "Steeled Veterans",
+   "type": "Premium",
+   "sc": 1000,
+   "netSc": 700,
+   "medals": 686,
+   "score": 84,
+   "value": 12.0,
+   "items": "Senator, Breaker Incendiary, Dominator, Incendiary grenade",
+   "order": 9
+  },
+  {
+   "name": "Cutting Edge",
+   "type": "Premium",
+   "sc": 1000,
+   "netSc": 700,
+   "medals": 672,
+   "score": 86,
+   "value": 12.3,
+   "items": "Sickle, Blitzer, Dagger, Stun grenade",
+   "order": 5
+  },
+  {
+   "name": "Democratic Detonation",
+   "type": "Premium",
+   "sc": 1000,
+   "netSc": 700,
+   "medals": 699,
+   "score": 96,
+   "value": 13.7,
+   "items": "Thermite, Eruptor, Grenade Pistol, Exploding Crossbow, Adjudicator",
+   "order": 2
+  },
+  {
+   "name": "Polar Patriots",
+   "type": "Premium",
+   "sc": 1000,
+   "netSc": 700,
+   "medals": 669,
+   "score": 78,
+   "value": 11.1,
+   "items": "Purifier, Pummeler, Tenderizer, Verdict, Motivational Shocks",
+   "order": 15
+  },
+  {
+   "name": "Viper Commandos",
+   "type": "Premium",
+   "sc": 1000,
+   "netSc": 700,
+   "medals": 734,
+   "score": 64,
+   "value": 9.1,
+   "items": "Liberator Carbine, Bushwhacker, Throwing Knife, Experimental Infusion",
+   "order": 21
+  },
+  {
+   "name": "Freedom's Flame",
+   "type": "Premium",
+   "sc": 1000,
+   "netSc": 700,
+   "medals": 569,
+   "score": 74,
+   "value": 10.6,
+   "items": "Torcher, Cookout, Crisper, Firebomb Hellpods, Inflammable armor",
+   "order": 17
+  },
+  {
+   "name": "Chemical Agents",
+   "type": "Premium",
+   "sc": 1000,
+   "netSc": 700,
+   "medals": 814,
+   "score": 87,
+   "value": 12.4,
+   "items": "Stim Pistol, Sterilizer, Gas grenade, Dog Breath",
+   "order": 6
+  },
+  {
+   "name": "Truth Enforcers",
+   "type": "Premium",
+   "sc": 1000,
+   "netSc": 700,
+   "medals": 686,
+   "score": 63,
+   "value": 9.0,
+   "items": "Halt, Reprimand, Loyalist, Dead Sprint",
+   "order": 22
+  },
+  {
+   "name": "Urban Legends",
+   "type": "Premium",
+   "sc": 1000,
+   "netSc": 700,
+   "medals": 836,
+   "score": 72,
+   "value": 10.3,
+   "items": "AT Emplacement, Flame Sentry, Directional Shield, Stun Lance",
+   "order": 18
+  },
+  {
+   "name": "Servants of Freedom",
+   "type": "Premium",
+   "sc": 1000,
+   "netSc": 700,
+   "medals": 598,
+   "score": 93,
+   "value": 13.3,
+   "items": "Portable Hellbomb, Ultimatum, Double-Edge Sickle, Seeker",
+   "order": 3
+  },
+  {
+   "name": "Borderline Justice",
+   "type": "Premium",
+   "sc": 1000,
+   "netSc": 700,
+   "medals": 663,
+   "score": 76,
+   "value": 10.9,
+   "items": "Deadeye, Talon, Hover Pack, Dynamite, Gunslinger armor",
+   "order": 16
+  },
+  {
+   "name": "Masters of Ceremony",
+   "type": "Premium",
+   "sc": 1000,
+   "netSc": 700,
+   "medals": 641,
+   "score": 48,
+   "value": 6.9,
+   "items": "Amendment, Saber, One True Flag, Pyrotech",
+   "order": 28
+  },
+  {
+   "name": "Force of Law",
+   "type": "Premium",
+   "sc": 1000,
+   "netSc": 700,
+   "medals": 873,
+   "score": 52,
+   "value": 7.4,
+   "items": "Pacifier, De-Escalator, K-9, Urchin",
+   "order": 27
+  },
+  {
+   "name": "Control Group",
+   "type": "Premium",
+   "sc": 1000,
+   "netSc": 700,
+   "medals": 713,
+   "score": 82,
+   "value": 11.7,
+   "items": "Warp Pack, Epoch, Laser Sentry, Variable, Arc grenade",
+   "order": 10
+  },
+  {
+   "name": "ODST (Halo)",
+   "type": "Legendary",
+   "sc": 1500,
+   "netSc": 1500,
+   "medals": 637,
+   "score": 62,
+   "value": 4.1,
+   "items": "MA5C, M7S, M90A, SOCOM, Feet First armor",
+   "order": 25
+  },
+  {
+   "name": "Dust Devils",
+   "type": "Premium",
+   "sc": 1000,
+   "netSc": 700,
+   "medals": 863,
+   "score": 80,
+   "value": 11.4,
+   "items": "Coyote, Speargun, Expendable Napalm, Solo Silo, Pineapple",
+   "order": 12
+  },
+  {
+   "name": "Python Commandos",
+   "type": "Premium",
+   "sc": 1000,
+   "netSc": 700,
+   "medals": 788,
+   "score": 66,
+   "value": 9.4,
+   "items": "Maxigun, Defoliation Tool, Hot Dog, One-Two",
+   "order": 20
+  },
+  {
+   "name": "Righteous Revenants (Killzone)",
+   "type": "Legendary",
+   "sc": 1500,
+   "netSc": 1500,
+   "medals": 562,
+   "score": 45,
+   "value": 3.0,
+   "items": "StA-52, Accelerator Rifle, StA-11, Acclimated armor (free if prior Killzone buy)",
+   "order": 26
+  },
+  {
+   "name": "Redacted Regiment",
+   "type": "Premium",
+   "sc": 1000,
+   "netSc": 700,
+   "medals": 628,
+   "score": 85,
+   "value": 12.1,
+   "items": "C4 Pack, Suppressor, Censor, Lure Mine, Reduced Signature armor",
+   "order": 8
+  },
+  {
+   "name": "Siege Breakers",
+   "type": "Premium",
+   "sc": 1000,
+   "netSc": 700,
+   "medals": 853,
+   "score": 88,
+   "value": 12.6,
+   "items": "Leveller, Belt-Fed GL, Breaching Hammer, Shield grenade",
+   "order": 4
+  },
+  {
+   "name": "Entrenched Division",
+   "type": "Premium",
+   "sc": 1000,
+   "netSc": 700,
+   "medals": 888,
+   "score": 71,
+   "value": 10.1,
+   "items": "Cremator, Gas Mortar, Stoker, Giga Grenade",
+   "order": 19
+  },
+  {
+   "name": "Exo Experts",
+   "type": "Premium",
+   "sc": 1000,
+   "netSc": 700,
+   "medals": 778,
+   "score": 87,
+   "value": 12.4,
+   "items": "Lumberer + Breakthrough exosuits, Bullet Storm, Missile Pistol",
+   "order": 7
+  },
+  {
+   "name": "Castellan's Creed (40K)",
+   "type": "Legendary",
+   "sc": 1500,
+   "netSc": 1500,
+   "medals": 657,
+   "score": 75,
+   "value": 5.0,
+   "items": "Meltagun, Hot-Shot Marksman, Bolt Pistol, Melta Mine, True Grit armor",
+   "order": 24
+  },
+  {
+   "name": "Ironclad Democracy",
+   "type": "Premium",
+   "sc": 1000,
+   "netSc": 700,
+   "medals": 803,
+   "score": 81,
+   "value": 11.6,
+   "items": "AT Seeker grenade, Breacher, Evictor, Arbitrator, Immolation, Surplus EAT booster",
+   "order": 11
+  },
+  {
+   "name": "Scope of Authority",
+   "type": "Premium",
+   "sc": 1000,
+   "netSc": 700,
+   "medals": 603,
+   "score": 80,
+   "value": 11.4,
+   "items": "Apex, Nova, Sightliner, Mist, Caltrops, Stationary Shroud armor",
+   "order": 13
+  },
+  {
+   "name": "Helldrivers",
+   "type": "Essential",
+   "sc": 700,
+   "netSc": 500,
+   "medals": 481,
+   "score": 70,
+   "value": 14.0,
+   "items": "FRV Support boosters, Shear, Hive, KDM armor",
+   "order": 14
+  },
+  {
+   "name": "Desert Legionnaires (Dune)",
+   "type": "Legendary",
+   "sc": 1500,
+   "netSc": 1500,
+   "medals": 742,
+   "score": 84,
+   "value": 5.6,
+   "items": "Stone Burner, Shield Piercer, Lasgun, Crysknife, Personal Shield armor",
+   "order": 23
+  }
+ ],
+ "superstore": {
+  "armorSetSc": "375-600",
+  "weaponSc": "200-400",
+  "valueEarly": 35,
+  "valueLate": 60,
+  "verdict": "Never better than warbonds early: 700 net SC buys a whole Premium warbond vs one armor set. Targeted meta buys only late (e.g. DBS-2 Double Freedom 400 SC). Buy Superstore after about step 10 of the purchase order."
+ },
+ "costRules": "Premium 1000 SC, 300 back, net 700. Legendary 1500, none back. Essential 700, 200 back, net 500. Mobilize! free, pays 750 SC."
+}
