@@ -239,6 +239,12 @@ nav button{font-size:clamp(7.5px,2.25vw,9px);letter-spacing:0;white-space:nowrap
 .wbview .fbtn{font-size:clamp(11px,3.2vw,13px);letter-spacing:.2px;white-space:normal;overflow:visible;line-height:1.15}
 .ivrow{display:flex;gap:10px;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--gold2);padding:11px 10px;margin:8px 0}
 .ivrow.top{border-left-color:var(--gold);background:linear-gradient(135deg,#1c1a0d,#0e1013 65%)}
+.wbicons{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.wbicon{width:74px;text-align:center}
+.wbicon img{width:64px;height:64px;object-fit:contain;background:#0a0b0d;border:1px solid var(--gold2);padding:4px;box-sizing:border-box}
+.wbicon span{display:block;font-size:10px;font-weight:700;color:var(--gold);line-height:1.15;margin-top:3px;overflow-wrap:anywhere}
+.wbicons.small .wbicon{width:52px}.wbicons.small .wbicon img{width:44px;height:44px}.wbicons.small .wbicon span{font-size:8.5px}
+.ivicon{width:48px;height:48px;object-fit:contain;background:#0a0b0d;border:1px solid var(--gold2);padding:3px;box-sizing:border-box;flex:0 0 auto}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07080a">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Helldiver">
@@ -892,6 +898,27 @@ function wbCompareRows(a,b){
   :'Winner: '+(winsA>winsB?a.name:b.name)+' ('+Math.max(winsA,winsB)+' of 5 rows). '
    +(val(a)===val(b)?'':'Better SC value: '+(val(a)>val(b)?a.name:b.name)+'.');
  return {rows:out,winsA,winsB,verdict}}
+
+const WB_ICON_ALIAS={'dcs':'Diligence Counter Sniper','breaker':'SG-225 Breaker','hellpod/vitality boosters':'Hellpod Space Optimization','incendiary grenade':'G-10 Incendiary','stun grenade':'G-23 Stun','gas grenade':'G-4 Gas','arc grenade':'G-31 Arc','shield grenade':'Shield','at seeker grenade':'Anti-Tank Seeker','at emplacement':'Anti-Tank Emplacement','k-9':'Guard Dog K-9','ma5c':'MA5C Assault Rifle','m7s':'M7S SMG','m90a':'M90A Shotgun','kdm armor':'KDM-73 Dragoon','personal shield armor':'Interplanetary Soldier','lumberer + breakthrough exosuits':'Lumberer','belt-fed gl':'Belt-Fed Grenade Launcher','feet first armor':'Feet First','inflammable armor':'Inflammable','gunslinger armor':'Gunslinger','acclimated armor':'Acclimated','reduced signature armor':'Reduced Signature','true grit armor':'True Grit','stationary shroud armor':'Stationary Shroud'};
+let WB_ICON_INDEX=null;
+function wbIconIndex(){if(WB_ICON_INDEX)return WB_ICON_INDEX;WB_ICON_INDEX=[];
+ const add=a=>(a||[]).forEach(x=>{if(x&&x.name&&x.icon)WB_ICON_INDEX.push(x)});
+ if(window.DATA){add(window.DATA.items);add(window.DATA.strats);add(window.DATA.boosters)}return WB_ICON_INDEX}
+function wbIconFor(token){
+ let t=String(token||'').replace(/\(.*?\)/g,'').trim();
+ t=WB_ICON_ALIAS[t.toLowerCase()]||t;
+ const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+ const nt=norm(t);if(nt.length<3)return null;
+ let best=null;
+ for(const x of wbIconIndex()){const nn=norm(x.name);let sc=0;
+  if(nn===nt)sc=100;else if(nn.endsWith(nt)&&nt.length>=4)sc=90;
+  else if(nn.includes(nt)&&nt.length>=5)sc=70;else if(nt.includes(nn)&&nn.length>=5)sc=60;
+  if(sc&&(!best||sc>best.sc||(sc===best.sc&&x.name.length<best.x.name.length)))best={sc,x}}
+ return best?best.x:null}
+function wbIconRow(itemsStr,small){
+ const toks=String(itemsStr||'').split(',').map(s=>s.trim()).filter(Boolean);
+ const cells=toks.map(t=>{const x=wbIconFor(t);return x?`<div class="wbicon"><img src="${esc(x.icon)}" alt="${esc(t)}" loading="lazy" onerror="this.parentNode.style.display='none'"><span>${esc(t)}</span></div>`:''}).join('');
+ return cells?`<div class="wbicons${small?' small':''}">${cells}</div>`:''}
 function openWbDetail(name){
  const w=wbByName(name);if(!w)return;
  const stat=(l,v)=>`<div class="wbstat"><span>${l}</span><b>${v}</b></div>`;
@@ -905,6 +932,7 @@ function openWbDetail(name){
   ${stat('Value rank','#'+wbRank(w,'value')+' of '+WB.warbonds.length)}${stat('Performance rank','#'+wbRank(w,'performance')+' of '+WB.warbonds.length)}${stat('Purchase order','#'+w.order)}
  </div>
  <div class="wbitems"><b style="color:var(--txt)">Key items:</b> ${esc(w.items)}</div>
+ ${wbIconRow(w.items)}
  <p class="wbverdict">Verdict: ${esc(wbVerdictOf(w))}</p>
  <button class="btn" onclick="wbCompareWith('${esc(w.name).replace(/'/g,"\\'")}')">Compare this warbond</button>
  <button class="btn dark" onclick="closeSheet()">✕ Close</button>
@@ -922,6 +950,7 @@ function wbCompareHtml(){
   <label>Compare B<select onchange="setWbCmp('B',this.value)" aria-label="Compare B">${opts(b)}</select></label>
  </div>
  <table class="wbtable"><colgroup><col style="width:27%"><col style="width:36.5%"><col style="width:36.5%"></colgroup><tr><th></th><th>${esc(a.name)}</th><th>${esc(b.name)}</th></tr>
+ <tr><td></td><td>${wbIconRow(a.items,true)}</td><td>${wbIconRow(b.items,true)}</td></tr>
  ${c.rows.map(r=>`<tr><td>${esc(r.label)}</td><td class="${r.win===1?'win':''}">${r.win===1?'▶ ':''}${esc(r.a)}</td><td class="${r.win===2?'win':''}">${r.win===2?'▶ ':''}${esc(r.b)}</td></tr>`).join('')}
  </table>
  <p class="wbverdict">${esc(c.verdict)}</p></div>`}
@@ -943,7 +972,7 @@ function ivHtml(){
  <div class="wbsort">${btn('value','Value')}${btn('score','Score')}${btn('cost','Cost')}</div>
  <div class="wbmeta"><span class="note">${wbSourceText()}</span><button onclick="fetchWarbonds(true)" aria-label="Refresh item values">↻ Refresh</button></div>
  ${list.map((i,r)=>`<div class="ivrow${r<3?' top':''}"><div class="wbrank">${r+1}<small>Rank</small></div><div class="wbmain">
-  <div class="wbname">${esc(i.item)}</div>
+  <div class="wbname">${(()=>{const x=wbIconFor(i.item);return x?`<img class="ivicon" src="${esc(x.icon)}" alt="" loading="lazy" onerror="this.style.display='none'"> `:''})()}${esc(i.item)}</div>
   <div class="wbitems">${esc(i.source)}</div>
   <div class="wbstats">
    <div class="wbstat"><span>SC cost</span><b>${i.cost===0?'FREE':i.cost.toLocaleString()+' SC'}</b></div>
