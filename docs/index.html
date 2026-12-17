@@ -37,7 +37,7 @@ main{padding:10px;max-width:900px;margin:auto}
 .chip.on{background:linear-gradient(90deg,var(--gold2),var(--gold));color:#fff;border-color:var(--gold)}
 input[type=search],select{width:100%;background:#000;color:var(--txt);border:1px solid var(--line);padding:13px;font:inherit;font-size:16px;margin:6px 0 10px}
 nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#0a0b0df2;border-top:2px solid var(--gold);display:grid;grid-template-columns:repeat(6,1fr)}
-nav{padding-bottom:env(safe-area-inset-bottom)}nav button{background:none;border:0;color:var(--mut);font:inherit;font-size:9px;font-weight:700;letter-spacing:.2px;padding:6px 0 7px;min-height:56px;text-transform:uppercase;min-width:0;overflow:hidden}
+nav{padding-bottom:env(safe-area-inset-bottom)}nav button{background:none;border:0;color:var(--mut);font:inherit;font-size:clamp(7px,2vw,8.5px);font-weight:700;letter-spacing:0;padding:6px 0 7px;min-height:56px;text-transform:uppercase;min-width:0;overflow:hidden;white-space:nowrap}
 nav button b{display:block;font-size:17px;line-height:1.1;color:var(--txt)}
 nav button.on{color:var(--gold);background:linear-gradient(#26200a,#0a0b0d);box-shadow:inset 0 3px 0 var(--gold)}
 .detail img.big{width:100%;max-height:240px;object-fit:contain;background:#000;border:1px solid var(--line);padding:10px}
@@ -228,8 +228,8 @@ main{padding-bottom:20px}
 .wbcard p{margin:8px 0 0;line-height:1.5;font-size:14px}
 @media(max-width:380px){.wbstats{grid-template-columns:repeat(2,minmax(0,1fr))}.wbrank{width:28px;font-size:18px}.wbname{font-size:15px}}
 
-/* v3.4 title fit + item value */
-h1{white-space:normal;overflow:visible;text-overflow:clip;font-size:clamp(11px,3.4vw,16px);line-height:1.05}
+/* v3.5 title fit + item value */
+h1{white-space:normal;overflow:visible;text-overflow:clip;font-size:clamp(11px,3.5vw,16px);line-height:1.05}
 h1 small{white-space:normal;overflow:visible;text-overflow:clip;letter-spacing:.8px}
 .band{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}
 nav button{font-size:clamp(7.5px,2.25vw,9px);letter-spacing:0;white-space:nowrap;overflow:visible;padding-left:0;padding-right:0}
@@ -253,8 +253,8 @@ nav button{font-size:clamp(7.5px,2.25vw,9px);letter-spacing:0;white-space:nowrap
 .wbcmp label{color:var(--mut);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
 .wbcmp select{width:100%;min-height:48px;background:#000;color:var(--gold);border:1px solid var(--gold2);font:inherit;font-weight:800;font-size:14px;padding:8px;margin-top:4px}
 .wbtable{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
-.wbtable th,.wbtable td{border:1px solid #23272f;padding:8px;text-align:left;overflow-wrap:anywhere}
-.wbtable th{background:#000;color:var(--gold);text-transform:uppercase;letter-spacing:.6px;font-size:12px}
+.wbtable th,.wbtable td{border:1px solid #23272f;padding:8px;text-align:left;overflow-wrap:normal;word-break:normal;hyphens:none}
+.wbtable th{background:#000;color:var(--gold);text-transform:uppercase;letter-spacing:.2px;font-size:11px;line-height:1.25}
 .wbtable td.win{color:var(--gold);font-weight:900;background:#1c1a0d}
 .wbverdict{color:var(--gold);font-weight:800;line-height:1.45;margin:8px 0}
 </style></head><body>
@@ -813,7 +813,7 @@ function notifyOn(){return (window.Android&&Android.getNotifyEnabled)?Android.ge
 function toggleNotify(){const on=!notifyOn();if(window.Android&&Android.setNotifyEnabled)Android.setNotifyEnabled(on);render()}
 function testNotify(){if(window.Android&&Android.testNotification)Android.testNotification();else alert('Order alerts need the native app; on iPhone the PWA shows live orders when opened.')}
 function saveUpdateUrl(){const u=$('#updUrl').value.trim();if(window.Android&&Android.setUpdateUrl)Android.setUpdateUrl(u);alert('Saved')}
-function appVersion(){return (window.Android&&Android.getVersion)?Android.getVersion():'3.4'}
+function appVersion(){return (window.Android&&Android.getVersion)?Android.getVersion():'3.5'}
 function updateBar(){return `<div class="updbar"><div class="grow"><b>Helldiver Loadouts v${appVersion()}</b><div id="updStatus">${esc(window._updStatus||'Updates check automatically on launch.')}</div></div><button class="updBtn" onclick="checkUpdates(true)">${window._updAvailable?'⬇ Update now':'⟳ Update'}</button></div>`}
 window.onUpdateStatus=function(msg){window._updStatus=msg;document.querySelectorAll('#updStatus').forEach(el=>el.textContent=msg)};
 window.onUpdateAvailable=function(v){window._updAvailable=v||null;document.querySelectorAll('.updBtn').forEach(el=>el.textContent=v?'⬇ Update now'+(el.classList.contains('btn')?' to v'+v:''):'⟳ Update')};
@@ -910,18 +910,18 @@ function openWbDetail(name){
  <button class="btn dark" onclick="closeSheet()">✕ Close</button>
  </div>`;
  $('#sheet').classList.add('open')}
-function wbCompareWith(name){S.wbA=name;closeSheet();S.view='warbonds';render();window.scrollTo(0,0)}
+function wbCompareWith(name){S.wbA=name;closeSheet();S.view='warbonds';S.wbView='warbonds';render();const el=document.getElementById('wbcompare');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
 function setWbCmp(side,name){if(side==='A')S.wbA=name;else S.wbB=name;render()}
 function wbCompareHtml(){
  const a=wbByName(S.wbA||'Democratic Detonation'),b=wbByName(S.wbB||'Desert Legionnaires (Dune)');
  const opts=sel=>wbSortList(WB.warbonds,'order').map(w=>`<option value="${esc(w.name)}"${w.name===sel.name?' selected':''}>${esc(w.name)}</option>`).join('');
  const c=wbCompareRows(a,b);
- return `<div class="wbcard"><h3>Compare warbonds</h3>
+ return `<div class="wbcard" id="wbcompare"><h3>Compare warbonds</h3>
  <div class="wbcmp">
   <label>Compare A<select onchange="setWbCmp('A',this.value)" aria-label="Compare A">${opts(a)}</select></label>
   <label>Compare B<select onchange="setWbCmp('B',this.value)" aria-label="Compare B">${opts(b)}</select></label>
  </div>
- <table class="wbtable"><tr><th></th><th>${esc(a.name)}</th><th>${esc(b.name)}</th></tr>
+ <table class="wbtable"><colgroup><col style="width:27%"><col style="width:36.5%"><col style="width:36.5%"></colgroup><tr><th></th><th>${esc(a.name)}</th><th>${esc(b.name)}</th></tr>
  ${c.rows.map(r=>`<tr><td>${esc(r.label)}</td><td class="${r.win===1?'win':''}">${r.win===1?'▶ ':''}${esc(r.a)}</td><td class="${r.win===2?'win':''}">${r.win===2?'▶ ':''}${esc(r.b)}</td></tr>`).join('')}
  </table>
  <p class="wbverdict">${esc(c.verdict)}</p></div>`}
@@ -968,8 +968,8 @@ function vWarbonds(){
  <p class="note">All ${list.length} warbonds ranked. <b style="color:var(--txt)">Value</b> = performance per 100 net Super Credits — the best bang for your SC. <b style="color:var(--txt)">Performance</b> = raw power score. <b style="color:var(--txt)">Purchase Order</b> = the order to buy them in.</p>
  <div class="wbsort">${btn('value','Value')}${btn('performance','Performance')}${btn('order','Order')}</div>
  <div class="wbmeta"><span class="note">${wbSourceText()}</span><button onclick="fetchWarbonds(true)" aria-label="Refresh warbond rankings">↻ Refresh</button></div>
- ${wbCompareHtml()}
  ${list.map((w,i)=>wbRow(w,i+1)).join('')}
+ ${wbCompareHtml()}
  <div class="wbcard"><h3>Superstore verdict</h3>
  <div class="wbstats">
   <div class="wbstat"><span>Armor set</span><b>${esc(ss.armorSetSc||'—')} SC</b></div>
